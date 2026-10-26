@@ -1,0 +1,48 @@
+﻿using CharacterKit.Combat;
+using CharacterKit.Core;
+using UnityEngine;
+
+namespace CharacterKit.Player
+{
+    [RequireComponent(typeof(CharacterController))]
+    [RequireComponent(typeof(PlayerInputReader))]
+    [RequireComponent(typeof(PlayerMotor))]
+    [RequireComponent(typeof(Health))]
+    public class PlayerBase : MonoBehaviour
+    {
+        [Header("Player References")]
+        [SerializeField] private PlayerConfig _config;
+
+        [Header("Transform References")]
+        [SerializeField] private Transform _cameraTransform;
+
+        public PlayerConfig Config => _config;
+        public PlayerInputReader InputReader { get; private set; }
+        public PlayerMotor Motor { get; private set; }
+        public Health Health { get; private set; }
+        public StateMachine StateMachine { get; private set; }
+
+        public LocomotionState Locomotion { get; private set; }
+
+        private void Awake()
+        {
+            InputReader = GetComponent<PlayerInputReader>();
+            Motor = GetComponent<PlayerMotor>();
+            Health = GetComponent<Health>();
+
+            if (_cameraTransform == null && Camera.main != null)
+                _cameraTransform = Camera.main.transform;
+
+            Motor.Initialize(_config, _cameraTransform);
+
+            StateMachine = new StateMachine();
+            Locomotion = new LocomotionState(this);
+        }
+        private void Start() => StateMachine.Initialize(Locomotion);
+
+        private void Update()
+        {
+            StateMachine.Tick(Time.deltaTime);
+        }
+    }
+}

@@ -9,6 +9,14 @@ namespace CharacterKit.Core
 
         public event Action<IState, IState> OnStateChanged;
 
+        public void Initialize(IState initialState)
+        {
+            if (CurrentState != null)
+                return;
+
+            CurrentState = initialState;
+            ChangeState(initialState);
+        }
         public void ChangeState(IState nextState)
         {
             if (nextState == null || nextState == CurrentState) 
