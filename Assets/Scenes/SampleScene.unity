@@ -555,6 +555,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 942778490}
+  - component: {fileID: 942778492}
   - component: {fileID: 942778491}
   m_Layer: 0
   m_Name: Player
@@ -588,10 +589,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 942778489}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b33bbd4a4a24904fa63d2b0fc40f23d, type: 3}
+  m_Script: {fileID: 11500000, guid: fc5b2b69b1ca11b4d897476e154eca59, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: CharacterKit.Combat::CharacterKit.Combat.Health
-  _maxHealth: 100
+  m_EditorClassIdentifier: CharacterKit.Player::CharacterKit.Player.PlayerInputReader
+  _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _dodgeAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _dodgeBufferTime: 0.15
+--- !u!114 &942778492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 942778489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b00681e8ba1afc4cb11dae53cdb2327, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputReaderDebug
+  _reader: {fileID: 942778491}
 --- !u!1 &1129555150
 GameObject:
   m_ObjectHideFlags: 0
