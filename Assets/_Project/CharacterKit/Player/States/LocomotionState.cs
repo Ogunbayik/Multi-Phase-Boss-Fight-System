@@ -8,6 +8,12 @@ namespace CharacterKit.Player
 
         public override void Tick(float deltaTime)
         {
+            if (Owner.Dodge.CanEnter && Owner.InputReader.ConsumeDodge())
+            {
+                Owner.StateMachine.ChangeState(Owner.Dodge);
+                return;
+            }
+
             Vector3 direction = Owner.Motor.GetCameraRelativeDirection(Owner.InputReader.Move);
 
             Owner.Motor.RotateTowards(direction, deltaTime);

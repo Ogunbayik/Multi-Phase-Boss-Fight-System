@@ -23,6 +23,7 @@ namespace CharacterKit.Player
         public StateMachine StateMachine { get; private set; }
 
         public LocomotionState Locomotion { get; private set; }
+        public DodgeState Dodge { get; private set; }
 
         private void Awake()
         {
@@ -37,6 +38,7 @@ namespace CharacterKit.Player
 
             StateMachine = new StateMachine();
             Locomotion = new LocomotionState(this);
+            Dodge = new DodgeState(this);
         }
         private void Start() => StateMachine.Initialize(Locomotion);
 

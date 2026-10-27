@@ -1,7 +1,7 @@
 ﻿<Solution>
   <Project Path="CharacterKit.Combat.csproj" />
   <Project Path="CharacterKit.Core.csproj" />
-  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="CharacterKit.Player.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
 </Solution>

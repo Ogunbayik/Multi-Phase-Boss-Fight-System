@@ -52,5 +52,13 @@ namespace CharacterKit.Player
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation, target, _config.RotationSpeed * deltaTime);
         }
+        public void SnapRotation(Vector3 direction)
+        {
+            direction = direction.Flat();
+            if (direction.sqrMagnitude < 0.001f) 
+                return;
+
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
     }
 }

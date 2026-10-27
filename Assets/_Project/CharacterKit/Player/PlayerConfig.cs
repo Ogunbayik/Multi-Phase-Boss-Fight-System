@@ -10,8 +10,18 @@ namespace CharacterKit.Player
         [SerializeField] private float _rotationSpeed = 720f;
         [SerializeField] private float _gravity = -25f;
 
+        [Header("Dodge")]
+        [SerializeField] private float _dodgeSpeed = 12f;
+        [SerializeField] private float _dodgeDuration = 0.35f;
+        [SerializeField] private float _dodgeCooldown = 0.4f;
+        [SerializeField] private float _dodgeInvulnerableTime = 0.25f;
+
         public float MoveSpeed => _moveSpeed;
         public float RotationSpeed => _rotationSpeed;
         public float Gravity => _gravity;
+        public float DodgeSpeed => _dodgeSpeed;
+        public float DodgeDuration => _dodgeDuration;
+        public float DodgeCooldown => _dodgeCooldown;
+        public float DodgeInvulnerableTime => _dodgeInvulnerableTime;
     }
 }
