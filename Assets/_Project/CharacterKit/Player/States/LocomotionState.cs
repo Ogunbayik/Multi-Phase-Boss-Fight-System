@@ -14,6 +14,12 @@ namespace CharacterKit.Player
                 return;
             }
 
+            if (Owner.InputReader.ConsumeAttack())
+            {
+                Owner.StateMachine.ChangeState(Owner.Attack);
+                return;
+            }
+
             Vector3 direction = Owner.Motor.GetCameraRelativeDirection(Owner.InputReader.Move);
 
             Owner.Motor.RotateTowards(direction, deltaTime);

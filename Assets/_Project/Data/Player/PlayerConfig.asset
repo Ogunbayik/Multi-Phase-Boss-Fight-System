@@ -15,3 +15,11 @@ MonoBehaviour:
   _moveSpeed: 6
   _rotationSpeed: 720
   _gravity: -25
+  _dodgeSpeed: 12
+  _dodgeDuration: 0.35
+  _dodgeCooldown: 0.4
+  _dodgeInvulnerableTime: 0.25
+  _lightAttack: {fileID: 11400000, guid: 131807f2edfd9974f92331095e8fa182, type: 2}
+  _hitLayers:
+    serializedVersion: 2
+    m_Bits: 64

@@ -1,3 +1,4 @@
+using CharacterKit.Combat;
 using UnityEngine;
 
 namespace CharacterKit.Player
@@ -16,6 +17,10 @@ namespace CharacterKit.Player
         [SerializeField] private float _dodgeCooldown = 0.4f;
         [SerializeField] private float _dodgeInvulnerableTime = 0.25f;
 
+        [Header("Combat")]
+        [SerializeField] private MeleeAttackData _lightAttack;
+        [SerializeField] private LayerMask _hitLayers;
+
         public float MoveSpeed => _moveSpeed;
         public float RotationSpeed => _rotationSpeed;
         public float Gravity => _gravity;
@@ -23,5 +28,7 @@ namespace CharacterKit.Player
         public float DodgeDuration => _dodgeDuration;
         public float DodgeCooldown => _dodgeCooldown;
         public float DodgeInvulnerableTime => _dodgeInvulnerableTime;
+        public MeleeAttackData LightAttack => _lightAttack;
+        public LayerMask HitLayers => _hitLayers;
     }
 }

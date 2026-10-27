@@ -26,6 +26,7 @@ namespace CharacterKit.Player
         public LocomotionState Locomotion { get; private set; }
         public DodgeState Dodge { get; private set; }
         public DeadState Dead { get; private set; }
+        public AttackState Attack { get; private set; }
 
         private void Awake()
         {
@@ -42,6 +43,7 @@ namespace CharacterKit.Player
             Locomotion = new LocomotionState(this);
             Dodge = new DodgeState(this);
             Dead = new DeadState(this);
+            Attack = new AttackState(this);
         }
         private void Start() => StateMachine.Initialize(Locomotion);
         private void OnEnable() => Health.OnDied += HandleDied;
@@ -51,5 +53,14 @@ namespace CharacterKit.Player
             StateMachine.Tick(Time.deltaTime);
         }
         private void HandleDied() => StateMachine.ChangeState(Dead);
+
+        private void OnDrawGizmosSelected()
+        {
+            if (_config == null || _config.LightAttack == null) 
+                return;
+
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(_config.LightAttack.GetHitCenter(transform), _config.LightAttack.Radius);
+        }
     }
 }
