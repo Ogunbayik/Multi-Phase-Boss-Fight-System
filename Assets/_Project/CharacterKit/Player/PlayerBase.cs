@@ -8,6 +8,7 @@ namespace CharacterKit.Player
     [RequireComponent(typeof(PlayerInputReader))]
     [RequireComponent(typeof(PlayerMotor))]
     [RequireComponent(typeof(Health))]
+    [RequireComponent(typeof(HitStopController))]
     public class PlayerBase : MonoBehaviour
     {
 
@@ -21,8 +22,9 @@ namespace CharacterKit.Player
         public PlayerInputReader InputReader { get; private set; }
         public PlayerMotor Motor { get; private set; }
         public Health Health { get; private set; }
-        public StateMachine StateMachine { get; private set; }
+        public HitStopController HitStop { get; private set; }
 
+        public StateMachine StateMachine { get; private set; }
         public LocomotionState Locomotion { get; private set; }
         public DodgeState Dodge { get; private set; }
         public DeadState Dead { get; private set; }
@@ -33,6 +35,7 @@ namespace CharacterKit.Player
             InputReader = GetComponent<PlayerInputReader>();
             Motor = GetComponent<PlayerMotor>();
             Health = GetComponent<Health>();
+            HitStop = GetComponent<HitStopController>();
 
             if (_cameraTransform == null && Camera.main != null)
                 _cameraTransform = Camera.main.transform;

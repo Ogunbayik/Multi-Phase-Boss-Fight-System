@@ -22,7 +22,10 @@ namespace CharacterKit.Player
 
             if (_elapsed >= _current.ActiveStart && _elapsed < _current.ActiveEnd)
             {
-                _hitDetector.Detect(Owner.transform, _current, Owner.Config.HitLayers, Owner.gameObject);
+                int hits = _hitDetector.Detect(Owner.transform, _current, Owner.Config.HitLayers, Owner.gameObject);
+
+                if (hits > 0)
+                    Owner.HitStop.Trigger(_current.HitStopDuration);
             }
             else if (_elapsed >= _current.ActiveEnd)
             {

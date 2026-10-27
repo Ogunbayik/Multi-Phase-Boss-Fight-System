@@ -19,3 +19,4 @@ MonoBehaviour:
   _windupTime: 0.12
   _activeTime: 0.08
   _recoveryTime: 0.2
+  _hitStopDuration: 0.08

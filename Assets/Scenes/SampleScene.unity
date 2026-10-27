@@ -725,6 +725,7 @@ GameObject:
   - component: {fileID: 942778494}
   - component: {fileID: 942778493}
   - component: {fileID: 942778492}
+  - component: {fileID: 942778496}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -831,6 +832,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: CharacterKit.Player::CharacterKit.Player.PlayerBase
   _config: {fileID: 11400000, guid: cb7da19d8ffb52a4f97ef07820bc3950, type: 2}
   _cameraTransform: {fileID: 715039328}
+--- !u!114 &942778496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 942778489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 294ecdf7ae47fb74e846b5a0dc889f1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CharacterKit.Core::CharacterKit.Core.HitStopController
+  _frozenTimeScale: 0
 --- !u!1 &1129555150
 GameObject:
   m_ObjectHideFlags: 0

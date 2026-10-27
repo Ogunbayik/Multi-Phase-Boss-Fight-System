@@ -18,12 +18,16 @@ namespace CharacterKit.Combat
         [SerializeField] private float _activeTime = 0.1f;
         [SerializeField] private float _recoveryTime = 0.25f;
 
+        [Header("Feel")]
+        [SerializeField] private float _hitStopDuration = 0.05f;
+
         public float Damage => _damage;
         public float Radius => _radius;
 
         public float ActiveStart => _windupTime;
         public float ActiveEnd => _windupTime + _activeTime;
         public float TotalTime => _windupTime + _activeTime + _recoveryTime;
+        public float HitStopDuration => _hitStopDuration;
 
 
         public Vector3 GetHitCenter(Transform origin)
