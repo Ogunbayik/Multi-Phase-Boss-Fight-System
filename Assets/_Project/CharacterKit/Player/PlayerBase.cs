@@ -10,6 +10,7 @@ namespace CharacterKit.Player
     [RequireComponent(typeof(Health))]
     public class PlayerBase : MonoBehaviour
     {
+
         [Header("Player References")]
         [SerializeField] private PlayerConfig _config;
 
@@ -24,6 +25,7 @@ namespace CharacterKit.Player
 
         public LocomotionState Locomotion { get; private set; }
         public DodgeState Dodge { get; private set; }
+        public DeadState Dead { get; private set; }
 
         private void Awake()
         {
@@ -39,12 +41,15 @@ namespace CharacterKit.Player
             StateMachine = new StateMachine();
             Locomotion = new LocomotionState(this);
             Dodge = new DodgeState(this);
+            Dead = new DeadState(this);
         }
         private void Start() => StateMachine.Initialize(Locomotion);
-
+        private void OnEnable() => Health.OnDied += HandleDied;
+        private void OnDisable() =>  Health.OnDied -= HandleDied;
         private void Update()
         {
             StateMachine.Tick(Time.deltaTime);
         }
+        private void HandleDied() => StateMachine.ChangeState(Dead);
     }
 }
