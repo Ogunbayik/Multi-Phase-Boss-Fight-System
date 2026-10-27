@@ -56,11 +56,14 @@ namespace CharacterKit.Player
 
         private void OnDrawGizmosSelected()
         {
-            if (_config == null || _config.LightAttack == null) 
-                return;
+            if (_config == null || _config.LightCombo == null) return;
 
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(_config.LightAttack.GetHitCenter(transform), _config.LightAttack.Radius);
+            foreach (MeleeAttackData attack in _config.LightCombo)
+            {
+                if (attack == null) continue;
+                Gizmos.DrawWireSphere(attack.GetHitCenter(transform), attack.Radius);
+            }
         }
     }
 }

@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 676dd318c9daad344a823f09d2f42aca, type: 3}
-  m_Name: MeleeAttackData
+  m_Name: LightAttack03
   m_EditorClassIdentifier: CharacterKit.Combat::CharacterKit.Combat.MeleeAttackData
-  _damage: 10
+  _damage: 20
   _range: 1.2
-  _radius: 1
+  _radius: 1.3
   _heightOffset: 1
-  _windupTime: 0.15
+  _windupTime: 0.2
   _activeTime: 0.1
-  _recoveryTime: 0.25
+  _recoveryTime: 0.45

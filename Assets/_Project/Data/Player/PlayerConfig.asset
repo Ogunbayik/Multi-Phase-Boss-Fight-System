@@ -19,7 +19,10 @@ MonoBehaviour:
   _dodgeDuration: 0.35
   _dodgeCooldown: 0.4
   _dodgeInvulnerableTime: 0.25
-  _lightAttack: {fileID: 11400000, guid: 131807f2edfd9974f92331095e8fa182, type: 2}
+  _lightCombo:
+  - {fileID: 11400000, guid: 131807f2edfd9974f92331095e8fa182, type: 2}
+  - {fileID: 11400000, guid: fd2cd79478dfbf946b338dccd3982760, type: 2}
+  - {fileID: 11400000, guid: 778529fb3a2bc914d8a52d987a7b0509, type: 2}
   _hitLayers:
     serializedVersion: 2
     m_Bits: 64

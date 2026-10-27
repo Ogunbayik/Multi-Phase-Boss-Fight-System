@@ -6,19 +6,13 @@ namespace CharacterKit.Player
     public class AttackState : PlayerState
     {
         private readonly MeleeHitDetector _hitDetector = new MeleeHitDetector();
+        private MeleeAttackData _current;
+        private int _comboIndex;
         private float _elapsed;
 
         public AttackState(PlayerBase owner) : base(owner) { }
 
-        public override void Enter()
-        {
-            _elapsed = 0f;
-            _hitDetector.Reset();
-
-            Vector3 input = Owner.Motor.GetCameraRelativeDirection(Owner.InputReader.Move);
-            if (input.sqrMagnitude > 0.001f)
-                Owner.Motor.SnapRotation(input);
-        }
+        public override void Enter() => StartAttack(0);
 
         public override void Tick(float deltaTime)
         {
@@ -26,20 +20,51 @@ namespace CharacterKit.Player
 
             Owner.Motor.Move(Vector3.zero, deltaTime);
 
-            MeleeAttackData data = Owner.Config.LightAttack;
-
-            if (_elapsed >= data.ActiveStart && _elapsed < data.ActiveEnd)
+            if (_elapsed >= _current.ActiveStart && _elapsed < _current.ActiveEnd)
             {
-                _hitDetector.Detect(Owner.transform, data, Owner.Config.HitLayers, Owner.gameObject);
+                _hitDetector.Detect(Owner.transform, _current, Owner.Config.HitLayers, Owner.gameObject);
             }
-            else if (_elapsed >= data.ActiveEnd && Owner.Dodge.CanEnter && Owner.InputReader.ConsumeDodge())
+            else if (_elapsed >= _current.ActiveEnd)
             {
-                Owner.StateMachine.ChangeState(Owner.Dodge);
-                return;
+
+                if (Owner.Dodge.CanEnter && Owner.InputReader.ConsumeDodge())
+                {
+                    Owner.StateMachine.ChangeState(Owner.Dodge);
+                    return;
+                }
+
+                if (TryContinueCombo()) 
+                    return;
             }
 
-            if (_elapsed >= data.TotalTime)
+            if (_elapsed >= _current.TotalTime)
                 Owner.StateMachine.ChangeState(Owner.Locomotion);
+        }
+
+        private bool TryContinueCombo()
+        {
+            int next = _comboIndex + 1;
+
+            if (next >= Owner.Config.LightCombo.Length) 
+                return false;
+
+            if (!Owner.InputReader.ConsumeAttack()) 
+                return false;
+
+            StartAttack(next);
+            return true;
+        }
+
+        private void StartAttack(int index)
+        {
+            _comboIndex = index;
+            _current = Owner.Config.LightCombo[index];
+            _elapsed = 0f;
+            _hitDetector.Reset();
+
+            Vector3 input = Owner.Motor.GetCameraRelativeDirection(Owner.InputReader.Move);
+            if (input.sqrMagnitude > 0.001f)
+                Owner.Motor.SnapRotation(input);
         }
     }
 }

@@ -18,7 +18,7 @@ namespace CharacterKit.Player
         [SerializeField] private float _dodgeInvulnerableTime = 0.25f;
 
         [Header("Combat")]
-        [SerializeField] private MeleeAttackData _lightAttack;
+        [SerializeField] private MeleeAttackData[] _lightCombo;
         [SerializeField] private LayerMask _hitLayers;
 
         public float MoveSpeed => _moveSpeed;
@@ -28,7 +28,7 @@ namespace CharacterKit.Player
         public float DodgeDuration => _dodgeDuration;
         public float DodgeCooldown => _dodgeCooldown;
         public float DodgeInvulnerableTime => _dodgeInvulnerableTime;
-        public MeleeAttackData LightAttack => _lightAttack;
+        public MeleeAttackData[] LightCombo => _lightCombo;
         public LayerMask HitLayers => _hitLayers;
     }
 }

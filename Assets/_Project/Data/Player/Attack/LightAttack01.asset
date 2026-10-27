@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 676dd318c9daad344a823f09d2f42aca, type: 3}
+  m_Name: LightAttack01
+  m_EditorClassIdentifier: CharacterKit.Combat::CharacterKit.Combat.MeleeAttackData
+  _damage: 10
+  _range: 1.2
+  _radius: 1
+  _heightOffset: 1
+  _windupTime: 0.12
+  _activeTime: 0.08
+  _recoveryTime: 0.2
