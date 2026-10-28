@@ -1,0 +1,17 @@
+{
+    "name": "CharacterKit.Feedback",
+    "rootNamespace": "CharacterKit.Feedback",
+    "references": [
+        "GUID:e069f004e9023a440a875f1ad24cbebc",
+        "GUID:4307f53044263cf4b835bd812fc161a4"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
