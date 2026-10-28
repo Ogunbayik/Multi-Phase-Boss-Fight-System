@@ -6,7 +6,10 @@ namespace CharacterKit.Boss
     [RequireComponent(typeof(BossBase))]
     public class BossTelegraph : MonoBehaviour
     {
+        [Header("Renderer References")]
         [SerializeField] private Renderer _renderer;
+
+        [Header("Color Settings")]
         [SerializeField] private Color _warningColor = Color.yellow;
 
         private BossBase _boss;
@@ -39,11 +42,12 @@ namespace CharacterKit.Boss
 
         private void HandleTelegraph(float duration)
         {
-            if (_routine != null) StopCoroutine(_routine);
+            if (_routine != null) 
+                StopCoroutine(_routine);
+
             _routine = StartCoroutine(Flash(duration));
         }
 
-        // Rengi uyarı rengine doğru yavaşça çevirir, vuruş anında temel renge döner.
         private IEnumerator Flash(float duration)
         {
             float elapsed = 0f;

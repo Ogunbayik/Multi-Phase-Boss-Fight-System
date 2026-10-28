@@ -8,7 +8,6 @@ namespace CharacterKit.Boss
 
         public override void Tick(float deltaTime)
         {
-            // Yatay hız sıfır, yerçekimi çalışmaya devam eder.
             Owner.Motor.Move(Vector3.zero, deltaTime);
         }
     }

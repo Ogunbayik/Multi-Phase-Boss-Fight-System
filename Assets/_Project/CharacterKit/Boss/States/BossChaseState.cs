@@ -14,8 +14,10 @@ namespace CharacterKit.Boss
             // Durma mesafesine gelince yürümeyi bırakır ama oyuncuya bakmaya devam eder.
             bool inRange = Owner.DistanceToTarget <= Owner.Config.StoppingDistance;
 
-            if (inRange && Owner.Attack.CanEnter)
+            IAttackStrategy nextAttack = Owner.PickAttack();
+            if (nextAttack != null)
             {
+                Owner.Attack.SetAttack(nextAttack);
                 Owner.StateMachine.ChangeState(Owner.Attack);
                 return;
             }

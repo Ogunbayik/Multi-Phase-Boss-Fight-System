@@ -16,7 +16,6 @@ namespace CharacterKit.Boss
             _controller = GetComponent<CharacterController>();
         }
 
-        // Yatay hızı uygular, yerçekimini kendisi ekler.
         public void Move(Vector3 horizontalVelocity, float deltaTime)
         {
             if (_controller.isGrounded && _verticalVelocity < 0f)
@@ -33,7 +32,8 @@ namespace CharacterKit.Boss
         public void RotateTowards(Vector3 direction, float deltaTime)
         {
             direction = direction.Flat();
-            if (direction.sqrMagnitude < 0.001f) return;
+            if (direction.sqrMagnitude < 0.001f) 
+                return;
 
             Quaternion target = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.RotateTowards(

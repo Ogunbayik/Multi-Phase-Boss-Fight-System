@@ -30,12 +30,13 @@ namespace CharacterKit.Boss
         public BossDeadState Dead { get; private set; }
         public BossAttackState Attack { get; private set; }
 
-        // Hedefe yatay düzlemdeki uzaklık. Hedef yoksa sonsuz.
         public float DistanceToTarget =>
             _target != null ? (_target.position - transform.position).Flat().magnitude : float.PositiveInfinity;
 
         public Vector3 DirectionToTarget =>
             _target != null ? (_target.position - transform.position).Flat().normalized : transform.forward;
+
+        private IAttackStrategy[] _attacks;
 
         private void Awake()
         {
@@ -49,6 +50,11 @@ namespace CharacterKit.Boss
             Chase = new BossChaseState(this);
             Dead = new BossDeadState(this);
             Attack = new BossAttackState(this);
+
+            _attacks = new IAttackStrategy[]
+{
+    new SwingAttack(_config.SwingAttack, _config.HitLayers, _config.AttackCooldown, _config.StoppingDistance)
+};
         }
 
         private void OnEnable() => Health.OnDied += HandleDied;
@@ -82,5 +88,15 @@ namespace CharacterKit.Boss
         }
 
         public void RaiseTelegraph(float duration) => OnTelegraphStarted?.Invoke(duration);
+        public IAttackStrategy PickAttack()
+        {
+            foreach (IAttackStrategy attack in _attacks)
+            {
+                if (attack.CanUse(this)) 
+                    return attack;
+            }
+
+            return null;
+        }
     }
 }
