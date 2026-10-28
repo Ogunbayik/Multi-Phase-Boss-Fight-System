@@ -1,0 +1,71 @@
+﻿using CharacterKit.Combat;
+using CharacterKit.Core;
+using UnityEngine;
+
+namespace CharacterKit.Boss
+{
+    [RequireComponent(typeof(CharacterController))]
+    [RequireComponent(typeof(BossMotor))]
+    [RequireComponent(typeof(Health))]
+    public class BossBase : MonoBehaviour
+    {
+        [Header("Boss References")]
+        [SerializeField] private BossConfig _config;
+
+        [Header("Transform References")]
+        [SerializeField] private Transform _target;
+
+        public BossConfig Config => _config;
+        public Transform Target => _target;
+        public BossMotor Motor { get; private set; }
+        public Health Health { get; private set; }
+        public StateMachine StateMachine { get; private set; }
+
+        public BossIdleState Idle { get; private set; }
+        public BossChaseState Chase { get; private set; }
+        public BossDeadState Dead { get; private set; }
+
+        // Hedefe yatay düzlemdeki uzaklık. Hedef yoksa sonsuz.
+        public float DistanceToTarget =>
+            _target != null ? (_target.position - transform.position).Flat().magnitude : float.PositiveInfinity;
+
+        public Vector3 DirectionToTarget =>
+            _target != null ? (_target.position - transform.position).Flat().normalized : transform.forward;
+
+        private void Awake()
+        {
+            Motor = GetComponent<BossMotor>();
+            Health = GetComponent<Health>();
+
+            Motor.Initialize(_config);
+
+            StateMachine = new StateMachine();
+            Idle = new BossIdleState(this);
+            Chase = new BossChaseState(this);
+            Dead = new BossDeadState(this);
+        }
+
+        private void OnEnable() => Health.OnDied += HandleDied;
+        private void OnDisable() => Health.OnDied -= HandleDied;
+
+        private void Start() => StateMachine.Initialize(Idle);
+
+        private void Update()
+        {
+            StateMachine.Tick(Time.deltaTime);
+        }
+
+        private void HandleDied() => StateMachine.ChangeState(Dead);
+
+        private void OnDrawGizmosSelected()
+        {
+            if (_config == null) return;
+
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, _config.DetectionRange);
+
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, _config.StoppingDistance);
+        }
+    }
+}
