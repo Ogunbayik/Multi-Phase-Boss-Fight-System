@@ -17,3 +17,8 @@ MonoBehaviour:
   _gravity: -25
   _detectionRange: 15
   _stoppingDistance: 2.5
+  _swingAttack: {fileID: 11400000, guid: ad57ffc16c97d1843bbd485c5435d44b, type: 2}
+  _hitLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  _attackCooldown: 1.5

@@ -1,6 +1,7 @@
 ﻿using CharacterKit.Combat;
 using CharacterKit.Core;
 using UnityEngine;
+using System;
 
 namespace CharacterKit.Boss
 {
@@ -9,6 +10,9 @@ namespace CharacterKit.Boss
     [RequireComponent(typeof(Health))]
     public class BossBase : MonoBehaviour
     {
+        public event Action<float> OnTelegraphStarted;
+
+
         [Header("Boss References")]
         [SerializeField] private BossConfig _config;
 
@@ -24,6 +28,7 @@ namespace CharacterKit.Boss
         public BossIdleState Idle { get; private set; }
         public BossChaseState Chase { get; private set; }
         public BossDeadState Dead { get; private set; }
+        public BossAttackState Attack { get; private set; }
 
         // Hedefe yatay düzlemdeki uzaklık. Hedef yoksa sonsuz.
         public float DistanceToTarget =>
@@ -43,6 +48,7 @@ namespace CharacterKit.Boss
             Idle = new BossIdleState(this);
             Chase = new BossChaseState(this);
             Dead = new BossDeadState(this);
+            Attack = new BossAttackState(this);
         }
 
         private void OnEnable() => Health.OnDied += HandleDied;
@@ -54,12 +60,19 @@ namespace CharacterKit.Boss
         {
             StateMachine.Tick(Time.deltaTime);
         }
-
+       
         private void HandleDied() => StateMachine.ChangeState(Dead);
 
         private void OnDrawGizmosSelected()
         {
-            if (_config == null) return;
+            if (_config == null) 
+                return;
+
+            if (_config.SwingAttack != null)
+            {
+                Gizmos.color = new Color(1f, 0.5f, 0f);
+                Gizmos.DrawWireSphere(_config.SwingAttack.GetHitCenter(transform), _config.SwingAttack.Radius);
+            }
 
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, _config.DetectionRange);
@@ -67,5 +80,7 @@ namespace CharacterKit.Boss
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, _config.StoppingDistance);
         }
+
+        public void RaiseTelegraph(float duration) => OnTelegraphStarted?.Invoke(duration);
     }
 }

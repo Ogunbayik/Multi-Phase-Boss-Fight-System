@@ -1,3 +1,4 @@
+using CharacterKit.Combat;
 using UnityEngine;
 
 namespace CharacterKit.Boss
@@ -14,10 +15,19 @@ namespace CharacterKit.Boss
         [SerializeField] private float _detectionRange = 15f;
         [SerializeField] private float _stoppingDistance = 2.5f;
 
+        [Header("Combat")]
+        [SerializeField] private MeleeAttackData _swingAttack;
+        [SerializeField] private LayerMask _hitLayers;
+        [SerializeField] private float _attackCooldown = 1.5f;
+
+     
         public float MoveSpeed => _moveSpeed;
         public float RotationSpeed => _rotationSpeed;
         public float Gravity => _gravity;
         public float DetectionRange => _detectionRange;
         public float StoppingDistance => _stoppingDistance;
+        public MeleeAttackData SwingAttack => _swingAttack;
+        public LayerMask HitLayers => _hitLayers;
+        public float AttackCooldown => _attackCooldown;
     }
 }
