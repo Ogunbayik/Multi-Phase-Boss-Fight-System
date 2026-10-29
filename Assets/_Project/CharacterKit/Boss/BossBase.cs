@@ -1,6 +1,7 @@
 ﻿using CharacterKit.Combat;
 using CharacterKit.Core;
 using UnityEngine;
+using System.Collections.Generic;
 using System;
 
 namespace CharacterKit.Boss
@@ -51,10 +52,15 @@ namespace CharacterKit.Boss
             Dead = new BossDeadState(this);
             Attack = new BossAttackState(this);
 
-            _attacks = new IAttackStrategy[]
-{
-    new SwingAttack(_config.SwingAttack, _config.HitLayers, _config.AttackCooldown, _config.StoppingDistance)
-};
+            var attacks = new List<IAttackStrategy>()
+            {
+                new SwingAttack(_config.SwingAttack, _config.HitLayers, _config.AttackCooldown,_config.StoppingDistance)
+            };
+
+            if (_config.ChargeAttack != null)
+                attacks.Add(new ChargeAttack(_config.ChargeAttack, _config.HitLayers));
+
+            _attacks = attacks.ToArray();
         }
 
         private void OnEnable() => Health.OnDied += HandleDied;
@@ -78,6 +84,13 @@ namespace CharacterKit.Boss
             {
                 Gizmos.color = new Color(1f, 0.5f, 0f);
                 Gizmos.DrawWireSphere(_config.SwingAttack.GetHitCenter(transform), _config.SwingAttack.Radius);
+            }
+
+            if (_config.ChargeAttack != null)
+            {
+                Gizmos.color = Color.cyan;
+                Gizmos.DrawWireSphere(transform.position, _config.ChargeAttack.MinDistance);
+                Gizmos.DrawWireSphere(transform.position, _config.ChargeAttack.MaxDistance);
             }
 
             Gizmos.color = Color.yellow;

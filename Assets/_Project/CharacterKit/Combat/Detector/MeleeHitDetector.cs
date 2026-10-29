@@ -8,13 +8,19 @@ namespace CharacterKit.Combat
         private readonly HashSet<IDamageable> _alreadyHit = new HashSet<IDamageable>();
         private readonly Collider[] _buffer = new Collider[16];
 
+
         public void Reset() => _alreadyHit.Clear();
 
         public int Detect(Transform origin, MeleeAttackData data, LayerMask hitLayers, GameObject source)
         {
-            Vector3 center = data.GetHitCenter(origin);
+            return Detect(data.GetHitCenter(origin), origin.position, data.Radius, data.Damage, hitLayers, source);
+        }
+
+        public int Detect(Vector3 center, Vector3 originPosition, float radius, float damage,
+                          LayerMask hitLayers, GameObject source)
+        {
             int count = Physics.OverlapSphereNonAlloc(
-                center, data.Radius, _buffer, hitLayers, QueryTriggerInteraction.Ignore);
+                center, radius, _buffer, hitLayers, QueryTriggerInteraction.Ignore);
 
             int newHits = 0;
 
@@ -26,18 +32,18 @@ namespace CharacterKit.Combat
                 if (damageable == null || damageable.IsDead) 
                     continue;
 
-                if (damageable is Component component && component.transform.IsChildOf(source.transform)) 
+                if (damageable is Component component && component.transform.IsChildOf(source.transform))
                     continue;
 
                 if (!_alreadyHit.Add(damageable)) 
                     continue;
 
                 Vector3 hitPoint = collider.ClosestPoint(center);
-                Vector3 direction = hitPoint - origin.position;
+                Vector3 direction = hitPoint - originPosition;
                 direction.y = 0f;
                 direction.Normalize();
 
-                damageable.TakeDamage(new DamageInfo(data.Damage, source, hitPoint, direction));
+                damageable.TakeDamage(new DamageInfo(damage, source, hitPoint, direction));
                 newHits++;
             }
 
