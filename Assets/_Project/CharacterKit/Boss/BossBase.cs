@@ -31,13 +31,16 @@ namespace CharacterKit.Boss
         public BossChaseState Chase { get; private set; }
         public BossDeadState Dead { get; private set; }
         public BossAttackState Attack { get; private set; }
+        public BossPhaseTransitionState PhaseTransition { get; private set; }
+
+        public BossPhaseData CurrentPhase { get; set; }
+        public float SpeedMultiplier => CurrentPhase != null ? CurrentPhase.MoveSpeedMultiplier : 1f;
 
         public float DistanceToTarget =>
             _target != null ? (_target.position - transform.position).Flat().magnitude : float.PositiveInfinity;
 
         public Vector3 DirectionToTarget =>
             _target != null ? (_target.position - transform.position).Flat().normalized : transform.forward;
-
 
         private void Awake()
         {
@@ -52,6 +55,7 @@ namespace CharacterKit.Boss
             Chase = new BossChaseState(this);
             Dead = new BossDeadState(this);
             Attack = new BossAttackState(this);
+            PhaseTransition = new BossPhaseTransitionState(this);
 
             var attacks = new List<IAttackStrategy>()
             {

@@ -7,6 +7,9 @@ namespace CharacterKit.Boss
     public class ChargeAttack : IAttackStrategy
     {
         public string Name => "Charge";
+
+        public BossAttackType Type => BossAttackType.Charge;
+
         private readonly ChargeAttackData _data;
         private readonly LayerMask _hitLayers;
         private readonly MeleeHitDetector _hitDetector = new MeleeHitDetector();

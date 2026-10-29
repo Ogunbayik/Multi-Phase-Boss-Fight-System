@@ -23,3 +23,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   _attackCooldown: 1.5
+  _minAttackScore: 0.15
+  _repeatPenalty: 0.6
+  _phases:
+  - {fileID: 11400000, guid: c3e21e37ea0344e4db83432e6be0b170, type: 2}
+  - {fileID: 11400000, guid: 6cd21a6a880bf174c9f5afa65e99e0b7, type: 2}
+  - {fileID: 11400000, guid: 2f6534028b675b2439cc42faaa6ec147, type: 2}

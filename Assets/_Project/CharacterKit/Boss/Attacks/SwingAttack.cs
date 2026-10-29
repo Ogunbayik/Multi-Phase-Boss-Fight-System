@@ -6,6 +6,8 @@ namespace CharacterKit.Boss
     public class SwingAttack : IAttackStrategy
     {
         public string Name => "Swing";
+        public BossAttackType Type => BossAttackType.Swing;
+
         private readonly MeleeAttackData _data;
         private readonly LayerMask _hitLayers;
         private readonly float _cooldown;

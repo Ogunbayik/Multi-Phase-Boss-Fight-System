@@ -22,7 +22,7 @@ namespace CharacterKit.Boss
                 return;
             }
 
-            Vector3 velocity = inRange ? Vector3.zero : direction * Owner.Config.MoveSpeed;
+            Vector3 velocity = inRange ? Vector3.zero : direction * Owner.Config.MoveSpeed * Owner.SpeedMultiplier;
 
             Owner.Motor.Move(velocity, deltaTime);
         }

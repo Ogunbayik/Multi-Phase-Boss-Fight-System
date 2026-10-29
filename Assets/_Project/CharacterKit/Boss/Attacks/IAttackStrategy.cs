@@ -3,6 +3,7 @@ namespace CharacterKit.Boss
     public interface IAttackStrategy
     {
         string Name { get; }
+        BossAttackType Type { get; }
         bool CanUse(BossBase boss);
         float Score(BossBase boss);
         void Begin(BossBase boss);

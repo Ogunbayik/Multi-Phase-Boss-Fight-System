@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace CharacterKit.Boss
@@ -8,7 +9,8 @@ namespace CharacterKit.Boss
         private readonly float _minScore;
         private readonly float _repeatPenalty;
         private readonly List<AttackEvaluation> _evaluations = new List<AttackEvaluation>();
-
+        private readonly float[] _weights = CreateDefaultWeights();
+        
         private IAttackStrategy _lastChosen;
 
         public BossBrain(IReadOnlyList<IAttackStrategy> attacks, float minScore, float repeatPenalty)
@@ -34,6 +36,7 @@ namespace CharacterKit.Boss
                 IAttackStrategy attack = _attacks[i];
                 bool usable = attack.CanUse(boss);
                 float score = usable ? attack.Score(boss) : 0f;
+                score *= _weights[(int)attack.Type];
 
                 // Çeşitlilik: arka arkaya aynı saldırının seçilmesi cezalandırılır.
                 if (attack == _lastChosen) score *= _repeatPenalty;
@@ -47,9 +50,26 @@ namespace CharacterKit.Boss
                 }
             }
 
-            if (best != null) _lastChosen = best;
+            if (best != null) 
+                _lastChosen = best;
 
             return best;
+        }
+        public void SetWeights(BossPhaseData phase)
+        {
+            for (int i = 0; i < _weights.Length; i++) _weights[i] = 1f;
+
+            if (phase.AttackWeights == null) return;
+
+            foreach (AttackWeight weight in phase.AttackWeights)
+                _weights[(int)weight.Type] = weight.Weight;
+        }
+        private static float[] CreateDefaultWeights()
+        {
+            var weights = new float[Enum.GetValues(typeof(BossAttackType)).Length];
+            for (int i = 0; i < weights.Length; i++) weights[i] = 1f;
+
+            return weights;
         }
     }
 }

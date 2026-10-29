@@ -9,15 +9,20 @@ namespace CharacterKit.Boss
         [SerializeField] private Vector2 _position = new Vector2(20f, 20f);
 
         private BossBase _boss;
+        private BossPhaseController _phases;
 
-        private void Awake() => _boss = GetComponent<BossBase>();
+        private void Awake()
+        {
+            _boss = GetComponent<BossBase>();
+            _phases = GetComponent<BossPhaseController>();
+        }
 
         private void OnGUI()
         {
             if (_boss.Brain == null) return;
 
             var evaluations = _boss.Brain.Evaluations;
-            const float width = 330f;
+            const float width = 400f;
             const float rowHeight = 22f;
             float height = 36f + evaluations.Count * rowHeight;
 
@@ -28,6 +33,10 @@ namespace CharacterKit.Boss
             string state = _boss.StateMachine.CurrentState != null ? _boss.StateMachine.CurrentState.GetType().Name : "-";
             GUI.Label(new Rect(_position.x + 8f, _position.y + 4f, width - 16f, 20f),
                 $"{state}   distance: {_boss.DistanceToTarget:0.0}");
+
+            string phase = _phases != null ? (_phases.PhaseIndex + 1).ToString() : "-";
+            GUI.Label(new Rect(_position.x + 8f, _position.y + 4f, width - 16f, 20f),
+                $"{state}   distance: {_boss.DistanceToTarget:0.0}   phase: {phase}");
 
             for (int i = 0; i < evaluations.Count; i++)
             {
@@ -41,7 +50,7 @@ namespace CharacterKit.Boss
                 GUI.DrawTexture(new Rect(_position.x + 100f, y + 5f, 130f, 10f), Texture2D.whiteTexture);
 
                 GUI.color = evaluation.IsUsable ? Color.green : Color.gray;
-                GUI.DrawTexture(new Rect(_position.x + 100f, y + 5f, 130f * evaluation.Score, 10f), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(_position.x + 100f, y + 5f, 130f * Mathf.Clamp01(evaluation.Score), 10f), Texture2D.whiteTexture);
                 GUI.color = Color.white;
 
                 string suffix = evaluation.IsUsable ? string.Empty : " cooldown";

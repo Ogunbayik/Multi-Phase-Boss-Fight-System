@@ -27,6 +27,10 @@ namespace CharacterKit.Boss
         [SerializeField] private float _repeatPenalty = 0.6f;
 
 
+        [Header("Phases")]
+        [SerializeField] private BossPhaseData[] _phases;
+
+
         public float MoveSpeed => _moveSpeed;
         public float RotationSpeed => _rotationSpeed;
         public float Gravity => _gravity;
@@ -38,5 +42,6 @@ namespace CharacterKit.Boss
         public float AttackCooldown => _attackCooldown;
         public float MinAttackScore => _minAttackScore;
         public float RepeatPenalty => _repeatPenalty;
+        public BossPhaseData[] Phases => _phases;
     }
 }
