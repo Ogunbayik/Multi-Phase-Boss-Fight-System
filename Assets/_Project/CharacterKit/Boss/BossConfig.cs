@@ -21,7 +21,12 @@ namespace CharacterKit.Boss
         [SerializeField] private LayerMask _hitLayers;
         [SerializeField] private float _attackCooldown = 1.5f;
 
-     
+
+        [Header("Decision")]
+        [SerializeField] private float _minAttackScore = 0.15f;
+        [SerializeField] private float _repeatPenalty = 0.6f;
+
+
         public float MoveSpeed => _moveSpeed;
         public float RotationSpeed => _rotationSpeed;
         public float Gravity => _gravity;
@@ -31,5 +36,7 @@ namespace CharacterKit.Boss
         public ChargeAttackData ChargeAttack => _chargeAttack;
         public LayerMask HitLayers => _hitLayers;
         public float AttackCooldown => _attackCooldown;
+        public float MinAttackScore => _minAttackScore;
+        public float RepeatPenalty => _repeatPenalty;
     }
 }

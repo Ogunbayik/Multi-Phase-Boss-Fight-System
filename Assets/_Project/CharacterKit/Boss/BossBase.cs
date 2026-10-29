@@ -20,6 +20,7 @@ namespace CharacterKit.Boss
         [Header("Transform References")]
         [SerializeField] private Transform _target;
 
+        public BossBrain Brain { get; private set; }
         public BossConfig Config => _config;
         public Transform Target => _target;
         public BossMotor Motor { get; private set; }
@@ -37,7 +38,6 @@ namespace CharacterKit.Boss
         public Vector3 DirectionToTarget =>
             _target != null ? (_target.position - transform.position).Flat().normalized : transform.forward;
 
-        private IAttackStrategy[] _attacks;
 
         private void Awake()
         {
@@ -46,6 +46,7 @@ namespace CharacterKit.Boss
 
             Motor.Initialize(_config);
 
+            
             StateMachine = new StateMachine();
             Idle = new BossIdleState(this);
             Chase = new BossChaseState(this);
@@ -60,7 +61,7 @@ namespace CharacterKit.Boss
             if (_config.ChargeAttack != null)
                 attacks.Add(new ChargeAttack(_config.ChargeAttack, _config.HitLayers));
 
-            _attacks = attacks.ToArray();
+            Brain = new BossBrain(attacks, _config.MinAttackScore, _config.RepeatPenalty);
         }
 
         private void OnEnable() => Health.OnDied += HandleDied;
@@ -101,15 +102,5 @@ namespace CharacterKit.Boss
         }
 
         public void RaiseTelegraph(float duration) => OnTelegraphStarted?.Invoke(duration);
-        public IAttackStrategy PickAttack()
-        {
-            foreach (IAttackStrategy attack in _attacks)
-            {
-                if (attack.CanUse(this)) 
-                    return attack;
-            }
-
-            return null;
-        }
     }
 }

@@ -6,6 +6,7 @@ namespace CharacterKit.Boss
 {
     public class ChargeAttack : IAttackStrategy
     {
+        public string Name => "Charge";
         private readonly ChargeAttackData _data;
         private readonly LayerMask _hitLayers;
         private readonly MeleeHitDetector _hitDetector = new MeleeHitDetector();
@@ -15,20 +16,15 @@ namespace CharacterKit.Boss
         private float _elapsed;
         private float _nextAllowedTime;
 
+        
+
         public ChargeAttack(ChargeAttackData data, LayerMask hitLayers)
         {
             _data = data;
             _hitLayers = hitLayers;
         }
 
-        public bool CanUse(BossBase boss)
-        {
-            float distance = boss.DistanceToTarget;
-
-            return Time.time >= _nextAllowedTime
-                && distance >= _data.MinDistance
-                && distance <= _data.MaxDistance;
-        }
+        public bool CanUse(BossBase boss) => Time.time >= _nextAllowedTime;
 
         public void Begin(BossBase boss)
         {
@@ -73,6 +69,14 @@ namespace CharacterKit.Boss
         public void End(BossBase boss)
         {
             _nextAllowedTime = Time.time + _data.Cooldown;
+        }
+
+        public float Score(BossBase boss)
+        {
+            float min = _data.MinDistance;
+            float idealMin = Mathf.Min(min + 1.5f, _data.Reach);
+
+            return UtilityCurves.Trapezoid(boss.DistanceToTarget, min, idealMin, _data.Reach, _data.MaxDistance);
         }
     }
 }

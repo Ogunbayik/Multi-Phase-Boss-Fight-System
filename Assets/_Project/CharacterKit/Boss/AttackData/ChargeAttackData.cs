@@ -18,8 +18,8 @@ namespace CharacterKit.Boss
         [SerializeField] private float _chargeSpeed = 14f;
 
         [Header("Usage")]
-        [SerializeField] private float _minDistance = 6f;
-        [SerializeField] private float _maxDistance = 14f;
+        [SerializeField] private float _minDistance = 3f;
+        [SerializeField] private float _falloffDistance = 3f;
         [SerializeField] private float _cooldown = 6f;
 
         public float Damage => _damage;
@@ -27,8 +27,9 @@ namespace CharacterKit.Boss
         public float WindupTime => _windupTime;
         public float ChargeSpeed => _chargeSpeed;
         public float MinDistance => _minDistance;
-        public float MaxDistance => _maxDistance;
+        public float MaxDistance => Reach + _falloffDistance;
         public float Cooldown => _cooldown;
+        public float Reach => _chargeSpeed * _chargeDuration;
 
         public float ChargeEndTime => _windupTime + _chargeDuration;
         public float TotalTime => ChargeEndTime + _recoveryTime;

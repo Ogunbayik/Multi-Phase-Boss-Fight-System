@@ -5,6 +5,7 @@ namespace CharacterKit.Boss
 {
     public class SwingAttack : IAttackStrategy
     {
+        public string Name => "Swing";
         private readonly MeleeAttackData _data;
         private readonly LayerMask _hitLayers;
         private readonly float _cooldown;
@@ -22,10 +23,7 @@ namespace CharacterKit.Boss
             _maxDistance = maxDistance;
         }
 
-        public bool CanUse(BossBase boss)
-        {
-            return Time.time >= _nextAllowedTime && boss.DistanceToTarget <= _maxDistance;
-        }
+        public bool CanUse(BossBase boss) => Time.time >= _nextAllowedTime;
 
         public void Begin(BossBase boss)
         {
@@ -53,10 +51,13 @@ namespace CharacterKit.Boss
 
             return _elapsed >= _data.TotalTime;
         }
-
         public void End(BossBase boss)
         {
             _nextAllowedTime = Time.time + _cooldown;
+        }
+        public float Score(BossBase boss)
+        {
+            return UtilityCurves.Trapezoid(boss.DistanceToTarget, 0f, 0f, _maxDistance, _maxDistance + 1.5f);
         }
     }
 }
