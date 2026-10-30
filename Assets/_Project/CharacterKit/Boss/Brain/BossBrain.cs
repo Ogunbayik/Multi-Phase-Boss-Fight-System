@@ -39,8 +39,10 @@ namespace CharacterKit.Boss
                 score *= _weights[(int)attack.Type];
 
                 // Çeşitlilik: arka arkaya aynı saldırının seçilmesi cezalandırılır.
-                if (attack == _lastChosen) score *= _repeatPenalty;
-
+                
+                if (attack == _lastChosen) 
+                    score *= _repeatPenalty;
+                
                 _evaluations.Add(new AttackEvaluation(attack.Name, score, usable));
 
                 if (score > bestScore)
@@ -57,13 +59,19 @@ namespace CharacterKit.Boss
         }
         public void SetWeights(BossPhaseData phase)
         {
-            for (int i = 0; i < _weights.Length; i++) _weights[i] = 1f;
+            ResetWeights();
 
             if (phase.AttackWeights == null) return;
 
             foreach (AttackWeight weight in phase.AttackWeights)
-                _weights[(int)weight.Type] = weight.Weight;
+                SetWeight(weight.Type, weight.Weight);
         }
+        public void ResetWeights()
+        {
+            for (int i = 0; i < _weights.Length; i++) 
+                _weights[i] = 1f;
+        }
+        public void SetWeight(BossAttackType type, float weight) => _weights[(int)type] = weight;
         private static float[] CreateDefaultWeights()
         {
             var weights = new float[Enum.GetValues(typeof(BossAttackType)).Length];

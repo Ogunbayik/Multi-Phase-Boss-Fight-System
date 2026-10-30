@@ -4,6 +4,7 @@
   <Project Path="CharacterKit.Core.csproj" />
   <Project Path="CharacterKit.Player.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="EditMode.csproj" />
   <Project Path="CharacterKit.Game.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="CharacterKit.Feedback.csproj" />
