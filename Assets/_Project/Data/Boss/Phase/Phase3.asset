@@ -22,3 +22,5 @@ MonoBehaviour:
     _weight: 1.5
   - _type: 2
     _weight: 1
+  - _type: 3
+    _weight: 1.3

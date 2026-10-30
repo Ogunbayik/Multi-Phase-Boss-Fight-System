@@ -10,6 +10,7 @@ namespace CharacterKit.Boss
         private BossConfig _config;
         private float _verticalVelocity;
 
+        public float FootY => _controller.bounds.min.y;
         public void Initialize(BossConfig config)
         {
             _config = config;

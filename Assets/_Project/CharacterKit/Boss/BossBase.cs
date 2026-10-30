@@ -27,6 +27,8 @@ namespace CharacterKit.Boss
         public Health Health { get; private set; }
         public StateMachine StateMachine { get; private set; }
         public ProjectileLauncher Launcher { get; private set; }
+        public MeteorLauncher Meteors { get; private set; }
+        public BossShield Shield { get; private set; }
 
         public BossIdleState Idle { get; private set; }
         public BossChaseState Chase { get; private set; }
@@ -51,6 +53,8 @@ namespace CharacterKit.Boss
             Motor = GetComponent<BossMotor>();
             Health = GetComponent<Health>();
             Launcher = GetComponent<ProjectileLauncher>();
+            Meteors = GetComponent<MeteorLauncher>();
+            Shield = GetComponentInChildren<BossShield>();
 
             Motor.Initialize(_config);
 
@@ -73,6 +77,9 @@ namespace CharacterKit.Boss
 
             if (_config.RangedAttack != null && Launcher != null)
                 attacks.Add(new RangedAttack(_config.RangedAttack, _config.HitLayers));
+
+            if (_config.MeteorRain != null && Meteors != null)
+                attacks.Add(new MeteorRainAttack(_config.MeteorRain, _config.HitLayers));
 
             Brain = new BossBrain(attacks, _config.MinAttackScore, _config.RepeatPenalty);
 

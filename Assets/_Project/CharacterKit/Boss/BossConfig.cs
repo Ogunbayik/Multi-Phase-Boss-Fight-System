@@ -19,6 +19,7 @@ namespace CharacterKit.Boss
         [SerializeField] private MeleeAttackData _swingAttack;
         [SerializeField] private ChargeAttackData _chargeAttack;
         [SerializeField] private RangedAttackData _rangedAttack;
+        [SerializeField] private MeteorRainData _meteorRain;
         [SerializeField] private LayerMask _hitLayers;
         [SerializeField] private float _attackCooldown = 1.5f;
 
@@ -40,6 +41,7 @@ namespace CharacterKit.Boss
         public MeleeAttackData SwingAttack => _swingAttack;
         public ChargeAttackData ChargeAttack => _chargeAttack;
         public RangedAttackData RangedAttack => _rangedAttack;
+        public MeteorRainData MeteorRain => _meteorRain;
         public LayerMask HitLayers => _hitLayers;
         public float AttackCooldown => _attackCooldown;
         public float MinAttackScore => _minAttackScore;

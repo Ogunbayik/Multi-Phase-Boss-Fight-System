@@ -4,6 +4,7 @@ namespace CharacterKit.Boss
     {
         Swing,
         Charge,
-        Ranged
+        Ranged,
+        MeteorRain
     }
 }
