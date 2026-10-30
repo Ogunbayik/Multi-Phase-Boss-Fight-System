@@ -18,6 +18,7 @@ namespace CharacterKit.Boss
         [Header("Combat")]
         [SerializeField] private MeleeAttackData _swingAttack;
         [SerializeField] private ChargeAttackData _chargeAttack;
+        [SerializeField] private RangedAttackData _rangedAttack;
         [SerializeField] private LayerMask _hitLayers;
         [SerializeField] private float _attackCooldown = 1.5f;
 
@@ -38,6 +39,7 @@ namespace CharacterKit.Boss
         public float StoppingDistance => _stoppingDistance;
         public MeleeAttackData SwingAttack => _swingAttack;
         public ChargeAttackData ChargeAttack => _chargeAttack;
+        public RangedAttackData RangedAttack => _rangedAttack;
         public LayerMask HitLayers => _hitLayers;
         public float AttackCooldown => _attackCooldown;
         public float MinAttackScore => _minAttackScore;

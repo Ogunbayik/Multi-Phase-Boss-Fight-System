@@ -26,6 +26,7 @@ namespace CharacterKit.Boss
         public BossMotor Motor { get; private set; }
         public Health Health { get; private set; }
         public StateMachine StateMachine { get; private set; }
+        public ProjectileLauncher Launcher { get; private set; }
 
         public BossIdleState Idle { get; private set; }
         public BossChaseState Chase { get; private set; }
@@ -49,6 +50,7 @@ namespace CharacterKit.Boss
         {
             Motor = GetComponent<BossMotor>();
             Health = GetComponent<Health>();
+            Launcher = GetComponent<ProjectileLauncher>();
 
             Motor.Initialize(_config);
 
@@ -68,6 +70,9 @@ namespace CharacterKit.Boss
 
             if (_config.ChargeAttack != null)
                 attacks.Add(new ChargeAttack(_config.ChargeAttack, _config.HitLayers));
+
+            if (_config.RangedAttack != null && Launcher != null)
+                attacks.Add(new RangedAttack(_config.RangedAttack, _config.HitLayers));
 
             Brain = new BossBrain(attacks, _config.MinAttackScore, _config.RepeatPenalty);
 
