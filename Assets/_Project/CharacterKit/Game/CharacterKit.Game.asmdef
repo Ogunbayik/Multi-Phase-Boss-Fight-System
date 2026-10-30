@@ -1,0 +1,17 @@
+{
+    "name": "CharacterKit.Game",
+    "rootNamespace": "CharacterKit.Game",
+    "references": [
+        "GUID:e069f004e9023a440a875f1ad24cbebc",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

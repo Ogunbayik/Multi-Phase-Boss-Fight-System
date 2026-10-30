@@ -3,7 +3,8 @@
     "rootNamespace": "CharacterKit.UI",
     "references": [
         "GUID:2bafac87e7f4b9b418d9448d219b01ab",
-        "GUID:e069f004e9023a440a875f1ad24cbebc"
+        "GUID:e069f004e9023a440a875f1ad24cbebc",
+        "GUID:1a457a4199db6e94584132432020434a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

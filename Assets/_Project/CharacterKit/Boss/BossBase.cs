@@ -32,15 +32,18 @@ namespace CharacterKit.Boss
         public BossDeadState Dead { get; private set; }
         public BossAttackState Attack { get; private set; }
         public BossPhaseTransitionState PhaseTransition { get; private set; }
+        public BossStandbyState Standby { get; private set; }
 
         public BossPhaseData CurrentPhase { get; set; }
         public float SpeedMultiplier => CurrentPhase != null ? CurrentPhase.MoveSpeedMultiplier : 1f;
-
         public float DistanceToTarget =>
             _target != null ? (_target.position - transform.position).Flat().magnitude : float.PositiveInfinity;
 
         public Vector3 DirectionToTarget =>
             _target != null ? (_target.position - transform.position).Flat().normalized : transform.forward;
+
+
+        private Health _targetHealth;
 
         private void Awake()
         {
@@ -56,6 +59,7 @@ namespace CharacterKit.Boss
             Dead = new BossDeadState(this);
             Attack = new BossAttackState(this);
             PhaseTransition = new BossPhaseTransitionState(this);
+            Standby = new BossStandbyState(this);
 
             var attacks = new List<IAttackStrategy>()
             {
@@ -66,10 +70,24 @@ namespace CharacterKit.Boss
                 attacks.Add(new ChargeAttack(_config.ChargeAttack, _config.HitLayers));
 
             Brain = new BossBrain(attacks, _config.MinAttackScore, _config.RepeatPenalty);
+
+            _targetHealth = _target != null ? _target.GetComponentInParent<Health>() : null;
         }
 
-        private void OnEnable() => Health.OnDied += HandleDied;
-        private void OnDisable() => Health.OnDied -= HandleDied;
+        private void OnEnable()
+        {
+            Health.OnDied += HandleDied;
+
+            if (_targetHealth != null) 
+                _targetHealth.OnDied += HandleTargetDied;
+        }
+        private void OnDisable()
+        {
+            Health.OnDied -= HandleDied;
+
+            if (_targetHealth != null)
+                _targetHealth.OnDied -= HandleTargetDied;
+        }
 
         private void Start() => StateMachine.Initialize(Idle);
 
@@ -77,9 +95,14 @@ namespace CharacterKit.Boss
         {
             StateMachine.Tick(Time.deltaTime);
         }
-       
         private void HandleDied() => StateMachine.ChangeState(Dead);
+        private void HandleTargetDied()
+        {
+            if (Health.IsDead) 
+                return;
 
+            StateMachine.ChangeState(Standby);
+        }
         private void OnDrawGizmosSelected()
         {
             if (_config == null) 
@@ -104,7 +127,6 @@ namespace CharacterKit.Boss
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(transform.position, _config.StoppingDistance);
         }
-
         public void RaiseTelegraph(float duration) => OnTelegraphStarted?.Invoke(duration);
     }
 }
