@@ -16,7 +16,9 @@ MonoBehaviour:
   _range: 1.2
   _radius: 1.3
   _heightOffset: 1
-  _windupTime: 0.2
+  _windupTime: 0.7
   _activeTime: 0.1
-  _recoveryTime: 0.45
+  _recoveryTime: 1.2
   _hitStopDuration: 0.12
+  _animationClip: {fileID: 7400000, guid: 69c08e2a994e2394cb81bcd2194d4d35, type: 2}
+  _comboWindowStart: 0.7

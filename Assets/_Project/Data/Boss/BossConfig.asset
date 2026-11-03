@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 884c8425d3316574a9c36f9aaa013100, type: 3}
   m_Name: BossConfig
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.BossConfig
-  _moveSpeed: 3.5
-  _rotationSpeed: 360
+  _moveSpeed: 2.5
+  _rotationSpeed: 60
   _gravity: -25
   _detectionRange: 15
   _stoppingDistance: 2.5

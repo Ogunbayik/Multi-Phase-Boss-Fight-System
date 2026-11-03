@@ -1,5 +1,6 @@
 ﻿using CharacterKit.Combat;
 using CharacterKit.Core;
+using System;
 using UnityEngine;
 
 namespace CharacterKit.Player
@@ -11,6 +12,7 @@ namespace CharacterKit.Player
     [RequireComponent(typeof(HitStopController))]
     public class PlayerBase : MonoBehaviour
     {
+        public event Action<MeleeAttackData> OnAttackStarted;
 
         [Header("Player References")]
         [SerializeField] private PlayerConfig _config;
@@ -56,6 +58,7 @@ namespace CharacterKit.Player
             StateMachine.Tick(Time.deltaTime);
         }
         private void HandleDied() => StateMachine.ChangeState(Dead);
+        public void RaiseAttackStarted(MeleeAttackData data) => OnAttackStarted?.Invoke(data);
 
         private void OnDrawGizmosSelected()
         {

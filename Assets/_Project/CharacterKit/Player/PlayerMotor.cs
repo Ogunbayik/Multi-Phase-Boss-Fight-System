@@ -11,6 +11,8 @@ namespace CharacterKit.Player
         private Transform _cameraTransform;
         private float _verticalVelocity;
 
+        public float PlanarSpeed => _controller.velocity.Flat().magnitude;
+
         public void Initialize(PlayerConfig config, Transform cameraTransform)
         {
             _config = config;

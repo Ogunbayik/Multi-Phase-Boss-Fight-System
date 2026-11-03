@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8eddaace6eb9ec47b13892ffefaf9e1, type: 3}
   m_Name: PlayerConfig
   m_EditorClassIdentifier: CharacterKit.Player::CharacterKit.Player.PlayerConfig
-  _moveSpeed: 6
-  _rotationSpeed: 720
+  _moveSpeed: 3.5
+  _rotationSpeed: 360
   _gravity: -25
-  _dodgeSpeed: 12
-  _dodgeDuration: 0.35
-  _dodgeCooldown: 0.4
+  _dodgeSpeed: 5
+  _dodgeDuration: 1
+  _dodgeCooldown: 0.3
   _dodgeInvulnerableTime: 0.25
   _lightCombo:
   - {fileID: 11400000, guid: 131807f2edfd9974f92331095e8fa182, type: 2}

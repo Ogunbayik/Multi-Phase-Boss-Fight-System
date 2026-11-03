@@ -7,7 +7,7 @@ namespace CharacterKit.Boss
     public class BossTelegraph : MonoBehaviour
     {
         [Header("Renderer References")]
-        [SerializeField] private Renderer _renderer;
+        [SerializeField] private SkinnedMeshRenderer _renderer;
 
         [Header("Color Settings")]
         [SerializeField] private Color _warningColor = Color.yellow;
@@ -21,7 +21,7 @@ namespace CharacterKit.Boss
             _boss = GetComponent<BossBase>();
 
             if (_renderer == null)
-                _renderer = GetComponentInChildren<Renderer>();
+                _renderer = GetComponentInChildren<SkinnedMeshRenderer>();
 
             _baseColor = _renderer.material.color;
         }

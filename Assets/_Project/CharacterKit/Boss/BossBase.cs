@@ -57,7 +57,6 @@ namespace CharacterKit.Boss
             Shield = GetComponentInChildren<BossShield>();
 
             Motor.Initialize(_config);
-
             
             StateMachine = new StateMachine();
             Idle = new BossIdleState(this);

@@ -1,5 +1,6 @@
 ﻿<Solution>
   <Project Path="CharacterKit.Boss.csproj" />
+  <Project Path="CharacterKit.Visuals.csproj" />
   <Project Path="CharacterKit.Combat.csproj" />
   <Project Path="CharacterKit.Core.csproj" />
   <Project Path="CharacterKit.Player.csproj" />

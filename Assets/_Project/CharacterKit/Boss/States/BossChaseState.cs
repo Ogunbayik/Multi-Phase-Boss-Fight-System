@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using CharacterKit.Core;
 
 namespace CharacterKit.Boss
 {
@@ -6,6 +7,10 @@ namespace CharacterKit.Boss
     {
         public BossChaseState(BossBase owner) : base(owner) { }
 
+        public override void Enter()
+        {
+            base.Enter();
+        }
         public override void Tick(float deltaTime)
         {
             Vector3 direction = Owner.DirectionToTarget;
