@@ -19,5 +19,11 @@ MonoBehaviour:
   _recoveryTime: 1
   _chargeSpeed: 14
   _minDistance: 6
-  _maxDistance: 14
+  _falloffDistance: 3
   _cooldown: 6
+  _roarClip: {fileID: 7400000, guid: 62686b0ffd9053b4cb816211562d7a9d, type: 2}
+  _runClip: {fileID: 7400000, guid: 6c26f425a93de7b41a64fed43e59cb7b, type: 2}
+  _runAnimationSpeed: 2
+  _maxRunDuration: 1.2
+  _strikeRange: 2.5
+  _strike: {fileID: 11400000, guid: 2bab07e231f86e94dbc91265421162b0, type: 2}

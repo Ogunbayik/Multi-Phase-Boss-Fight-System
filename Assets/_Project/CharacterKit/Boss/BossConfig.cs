@@ -33,6 +33,19 @@ namespace CharacterKit.Boss
         [SerializeField] private BossPhaseData[] _phases;
 
 
+        [Header("Pacing")]
+        [Tooltip("Her saldırıdan sonra bir sonraki saldırıya kadar beklenen süre (rastgele).")]
+        [SerializeField] private float _attackGapMin = 1.2f;
+        [SerializeField] private float _attackGapMax = 2.5f;
+        [Tooltip("Boss bu mesafeye girince kovalamayı bırakıp oyuncunun etrafında dolaşmaya başlar.")]
+        [SerializeField] private float _strafeEnterDistance = 7f;
+        [SerializeField] private float _strafeSpeedMultiplier = 0.6f;
+        [Tooltip("Saldırı zamanı geldi ama kullanılabilir saldırı yokken yaklaşma hızı (m/sn).")]
+        [SerializeField] private float _closeInSpeed = 0.8f;
+        [SerializeField] private float _strafeSwitchMin = 1.5f;
+        [SerializeField] private float _strafeSwitchMax = 3f;
+
+
         public float MoveSpeed => _moveSpeed;
         public float RotationSpeed => _rotationSpeed;
         public float Gravity => _gravity;
@@ -47,5 +60,12 @@ namespace CharacterKit.Boss
         public float MinAttackScore => _minAttackScore;
         public float RepeatPenalty => _repeatPenalty;
         public BossPhaseData[] Phases => _phases;
+        public float AttackGapMin => _attackGapMin;
+        public float AttackGapMax => _attackGapMax;
+        public float StrafeEnterDistance => _strafeEnterDistance;
+        public float StrafeSpeedMultiplier => _strafeSpeedMultiplier;
+        public float CloseInSpeed => _closeInSpeed;
+        public float StrafeSwitchMin => _strafeSwitchMin;
+        public float StrafeSwitchMax => _strafeSwitchMax;
     }
 }

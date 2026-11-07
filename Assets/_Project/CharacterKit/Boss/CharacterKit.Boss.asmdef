@@ -3,7 +3,8 @@
     "rootNamespace": "CharacterKit.Boss",
     "references": [
         "GUID:dcb2706d2d2c4bd4682d73fe81dc9ae2",
-        "GUID:e069f004e9023a440a875f1ad24cbebc"
+        "GUID:e069f004e9023a440a875f1ad24cbebc",
+        "GUID:e359c76ea6e152f45a8249a44322bcf4"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

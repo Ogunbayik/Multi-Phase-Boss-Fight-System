@@ -8,10 +8,11 @@ namespace CharacterKit.Boss
 
         public override void Tick(float deltaTime)
         {
-            Owner.Motor.Move(Vector3.zero, deltaTime);
-
             if (Owner.DistanceToTarget <= Owner.Config.DetectionRange)
+            {
+                Owner.StartAttackGap();
                 Owner.StateMachine.ChangeState(Owner.Chase);
+            }
         }
     }
 }

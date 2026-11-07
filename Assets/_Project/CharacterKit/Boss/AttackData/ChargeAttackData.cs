@@ -1,3 +1,4 @@
+using CharacterKit.Combat;
 using UnityEngine;
 
 namespace CharacterKit.Boss
@@ -21,6 +22,29 @@ namespace CharacterKit.Boss
         [SerializeField] private float _minDistance = 3f;
         [SerializeField] private float _falloffDistance = 3f;
         [SerializeField] private float _cooldown = 6f;
+
+        [Header("Animation")]
+        [SerializeField] private AnimationClip _roarClip;
+        [Tooltip("Loop Time açık olmalı.")]
+        [SerializeField] private AnimationClip _runClip;
+        [Tooltip("Koşu klibinin oynatma hızı. Ayak kaymasını gidermek için artırın.")]
+        [SerializeField] private float _runAnimationSpeed = 2f;
+
+        [Header("Run")]
+        [Tooltip("Oyuncu yana kaçarsa sonsuza kadar koşmasın.")]
+        [SerializeField] private float _maxRunDuration = 1.2f;
+        [Tooltip("Oyuncuya bu mesafeye gelince koşu biter, vuruşa geçilir.")]
+        [SerializeField] private float _strikeRange = 2.5f;
+
+        [Header("Strike")]
+        [SerializeField] private MeleeAttackData _strike;
+
+        public AnimationClip RoarClip => _roarClip;
+        public AnimationClip RunClip => _runClip;
+        public float RunAnimationSpeed => _runAnimationSpeed;
+        public float MaxRunDuration => _maxRunDuration;
+        public float StrikeRange => _strikeRange;
+        public MeleeAttackData Strike => _strike;
 
         public float Damage => _damage;
         public float HitRadius => _hitRadius;

@@ -13,23 +13,15 @@ namespace CharacterKit.Boss
         }
         public override void Tick(float deltaTime)
         {
+            if (Owner.TryStartAttack()) 
+                return;
+
             Vector3 direction = Owner.DirectionToTarget;
             Owner.Motor.RotateTowards(direction, deltaTime);
+            Owner.Motor.Move(direction * Owner.Config.MoveSpeed * Owner.SpeedMultiplier, deltaTime);
 
-            // Durma mesafesine gelince yürümeyi bırakır ama oyuncuya bakmaya devam eder.
-            bool inRange = Owner.DistanceToTarget <= Owner.Config.StoppingDistance;
-
-            IAttackStrategy nextAttack = Owner.Brain.Decide(Owner);
-            if (nextAttack != null)
-            {
-                Owner.Attack.SetAttack(nextAttack);
-                Owner.StateMachine.ChangeState(Owner.Attack);
-                return;
-            }
-
-            Vector3 velocity = inRange ? Vector3.zero : direction * Owner.Config.MoveSpeed * Owner.SpeedMultiplier;
-
-            Owner.Motor.Move(velocity, deltaTime);
+            if (Owner.DistanceToTarget <= Owner.Config.StrafeEnterDistance)
+                Owner.StateMachine.ChangeState(Owner.Strafe);
         }
     }
 }

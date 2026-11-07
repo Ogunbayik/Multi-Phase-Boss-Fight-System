@@ -17,6 +17,10 @@ namespace CharacterKit.Boss
                 Owner.StateMachine.ChangeState(Owner.Chase);
         }
 
-        public override void Exit() => _current.End(Owner);
+        public override void Exit()
+        {
+            _current.End(Owner);
+            Owner.StartAttackGap();
+        }
     }
 }

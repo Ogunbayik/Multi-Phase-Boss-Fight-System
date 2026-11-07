@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 46241571732476200}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.25, z: 0}
-  m_LocalScale: {x: 10, y: 10, z: 10}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 7, y: 7, z: 7}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2539604700751382201}
@@ -307,7 +307,8 @@ GameObject:
   - component: {fileID: 5704868717969228502}
   - component: {fileID: 5509604666372076594}
   - component: {fileID: 3374653147296438230}
-  m_Layer: 0
+  - component: {fileID: 8192488980753990931}
+  m_Layer: 6
   m_Name: Leafy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -463,7 +464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a7939dc58f21074db10d126f5fa18d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.MeteorLauncher
-  _prefab: {fileID: 0}
+  _prefab: {fileID: 6713499450616247494, guid: fd67d7f4cc245ec41bc8c77dd94ad691, type: 3}
   _defaultCapacity: 12
   _maxSize: 40
 --- !u!114 &3374653147296438230
@@ -478,6 +479,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2818d1d74c18cfc4abad7d27d4e828c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CharacterKit.Combat::CharacterKit.Combat.DamageLogger
+--- !u!114 &8192488980753990931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817435121934378058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d066a72ca2f8fa48af0bc3e88bb7b5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CharacterKit.Visuals::CharacterKit.Visuals.BossAnimationBridge
+  _boss: {fileID: 0}
+  _animator: {fileID: 0}
+  _crossFadeDuration: 0.15
+  _speedDamp: 0.1
 --- !u!1 &842052750303387444
 GameObject:
   m_ObjectHideFlags: 0
@@ -831,7 +848,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6157994440448173700}
@@ -847,8 +864,8 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1741207515981210769}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: 194269063081be9469cc5eed841af039, type: 3}
+  m_Controller: {fileID: 9100000, guid: 2a383ca6740a7824fbcc0282cda78f0b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

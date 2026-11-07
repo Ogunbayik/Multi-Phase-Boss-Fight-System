@@ -20,3 +20,5 @@ MonoBehaviour:
   _activeTime: 0.15
   _recoveryTime: 0.7
   _hitStopDuration: 0
+  _animationClip: {fileID: 7400000, guid: 949757f65a174974fbdf88748942f312, type: 2}
+  _comboWindowStart: 0.7

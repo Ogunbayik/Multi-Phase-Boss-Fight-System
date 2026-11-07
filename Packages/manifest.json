@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.ob.utils": "file:C:/Users/ogun/Desktop/Unity For Games/Utils/OB_Utils",
     "com.unity.ai.assistant": "2.21.0-pre.2",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.ai.navigation": "2.0.14",
