@@ -23,3 +23,6 @@ MonoBehaviour:
   _idealDistance: 5
   _maxDistance: 14
   _cooldown: 20
+  _windupClip: {fileID: 7400000, guid: d1ce01e3959de5b4ba031c2502a9f0a3, type: 2}
+  _rainClip: {fileID: 7400000, guid: 4e55f4e39f550e0429e97de84d3a763d, type: 2}
+  _recoveryClip: {fileID: 7400000, guid: 458df25cbcfd451499ef46c28d176539, type: 2}

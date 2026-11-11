@@ -35,6 +35,7 @@ namespace CharacterKit.Boss
             _elapsed = 0f;
             _fired = false;
             boss.RaiseTelegraph(_data.WindupTime);
+            boss.RaiseAnimationFitted(_data.AnimationClip, _data.TotalTime);
         }
 
         public bool Tick(BossBase boss, float deltaTime)

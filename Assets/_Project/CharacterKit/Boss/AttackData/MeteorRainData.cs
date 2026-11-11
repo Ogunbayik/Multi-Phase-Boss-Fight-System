@@ -25,6 +25,13 @@ namespace CharacterKit.Boss
         [SerializeField] private float _maxDistance = 14f;
         [SerializeField] private float _cooldown = 20f;
 
+
+        [Header("Animation")]
+        [SerializeField] private AnimationClip _windupClip;
+        [Tooltip("Loop Time açık olmalı.")]
+        [SerializeField] private AnimationClip _rainClip;
+        [SerializeField] private AnimationClip _recoveryClip;
+
         public float Damage => _damage;
         public float ImpactRadius => _impactRadius;
         public float FallDelay => _fallDelay;
@@ -35,8 +42,11 @@ namespace CharacterKit.Boss
         public float IdealDistance => _idealDistance;
         public float MaxDistance => _maxDistance;
         public float Cooldown => _cooldown;
-
         public float RainEndTime => _windupTime + _duration;
         public float TotalTime => RainEndTime + _recoveryTime;
+        public AnimationClip WindupClip => _windupClip;
+        public AnimationClip RainClip => _rainClip;
+        public AnimationClip RecoveryClip => _recoveryClip;
+        public float RecoveryTime => _recoveryTime;
     }
 }

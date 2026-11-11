@@ -24,6 +24,10 @@ namespace CharacterKit.Boss
         [SerializeField] private float _maxDistance = 16f;
         [SerializeField] private float _cooldown = 4f;
 
+        [Header("Animation")]
+        [Tooltip("Hazırlık, ateş ve toparlanmayı içeren tek klip. Elin bıraktığı an WindupTime'a denk gelmeli.")]
+        [SerializeField] private AnimationClip _animationClip;
+
         public float Damage => _damage;
         public float ProjectileSpeed => _projectileSpeed;
         public float Lifetime => _lifetime;
@@ -35,7 +39,7 @@ namespace CharacterKit.Boss
         public float IdealMaxDistance => _idealMaxDistance;
         public float MaxDistance => _maxDistance;
         public float Cooldown => _cooldown;
-
         public float TotalTime => _windupTime + _recoveryTime;
+        public AnimationClip AnimationClip => _animationClip;
     }
 }

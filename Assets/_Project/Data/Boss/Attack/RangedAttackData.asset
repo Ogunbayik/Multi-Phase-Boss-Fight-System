@@ -17,10 +17,11 @@ MonoBehaviour:
   _lifetime: 3
   _projectileCount: 3
   _spreadAngle: 16
-  _windupTime: 0.7
-  _recoveryTime: 0.8
+  _windupTime: 0.66
+  _recoveryTime: 0.4
   _minDistance: 4
   _idealMinDistance: 7
   _idealMaxDistance: 12
   _maxDistance: 16
   _cooldown: 4
+  _animationClip: {fileID: 7400000, guid: b0609b9e58b44ac478f067414a5761e2, type: 2}

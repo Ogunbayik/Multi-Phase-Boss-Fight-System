@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 884c8425d3316574a9c36f9aaa013100, type: 3}
   m_Name: BossConfig
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.BossConfig
-  _moveSpeed: 2.5
+  _moveSpeed: 2.2
   _rotationSpeed: 60
   _gravity: -25
   _detectionRange: 15
@@ -31,3 +31,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c3e21e37ea0344e4db83432e6be0b170, type: 2}
   - {fileID: 11400000, guid: 6cd21a6a880bf174c9f5afa65e99e0b7, type: 2}
   - {fileID: 11400000, guid: 2f6534028b675b2439cc42faaa6ec147, type: 2}
+  _attackGapMin: 1.2
+  _attackGapMax: 2.5
+  _strafeEnterDistance: 7
+  _strafeSpeedMultiplier: 0.4
+  _closeInSpeed: 0.8
+  _strafeSwitchMin: 1.5
+  _strafeSwitchMax: 3

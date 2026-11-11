@@ -4,13 +4,15 @@ namespace CharacterKit.Boss
 {
     public class MeteorRainAttack : IAttackStrategy
     {
+        private enum Stage { Windup, Rain, Recovery }
+
         private readonly MeteorRainData _data;
         private readonly LayerMask _hitLayers;
 
+        private Stage _stage;
         private float _elapsed;
         private float _spawnTimer;
         private float _nextAllowedTime;
-        private bool _shieldUp;
 
         public MeteorRainAttack(MeteorRainData data, LayerMask hitLayers)
         {
@@ -36,6 +38,7 @@ namespace CharacterKit.Boss
 
             SetShield(boss, true);
             boss.RaiseTelegraph(_data.WindupTime);
+            SetStage(Stage.Windup, boss);
         }
 
         public bool Tick(BossBase boss, float deltaTime)
@@ -43,24 +46,27 @@ namespace CharacterKit.Boss
             _elapsed += deltaTime;
             boss.Motor.Move(Vector3.zero, deltaTime);
 
-            if (_elapsed < _data.WindupTime)
+            switch (_stage)
             {
-                boss.Motor.RotateTowards(boss.DirectionToTarget, deltaTime);
-            }
-            else if (_elapsed < _data.RainEndTime)
-            {
-                _spawnTimer -= deltaTime;
+                case Stage.Windup:
+                    boss.Motor.RotateTowards(boss.DirectionToTarget, deltaTime);
 
-                if (_spawnTimer <= 0f)
-                {
-                    SpawnMeteor(boss);
-                    _spawnTimer += _data.Interval;
-                }
-            }
-            else if (_shieldUp)
-            {
-                // Yağmur bitti: kalkan iner, boss toparlanma süresi boyunca savunmasız.
-                SetShield(boss, false);
+                    if (_elapsed >= _data.WindupTime)
+                        SetStage(Stage.Rain, boss);
+                    break;
+
+                case Stage.Rain:
+                    _spawnTimer -= deltaTime;
+
+                    if (_spawnTimer <= 0f)
+                    {
+                        SpawnMeteor(boss);
+                        _spawnTimer += _data.Interval;
+                    }
+
+                    if (_elapsed >= _data.RainEndTime)
+                        SetStage(Stage.Recovery, boss);
+                    break;
             }
 
             return _elapsed >= _data.TotalTime;
@@ -72,7 +78,27 @@ namespace CharacterKit.Boss
             SetShield(boss, false);
             _nextAllowedTime = Time.time + _data.Cooldown;
         }
+        private void SetStage(Stage stage, BossBase boss)
+        {
+            _stage = stage;
 
+            switch (stage)
+            {
+                case Stage.Windup:
+                    boss.RaiseAnimationFitted(_data.WindupClip, _data.WindupTime);
+                    break;
+
+                case Stage.Rain:
+                    boss.RaiseAnimation(_data.RainClip);
+                    break;
+
+                case Stage.Recovery:
+                    // Yağmur bitti: kalkan iner, boss toparlanma süresi boyunca savunmasız.
+                    SetShield(boss, false);
+                    boss.RaiseAnimationFitted(_data.RecoveryClip, _data.RecoveryTime);
+                    break;
+            }
+        }
         private void SpawnMeteor(BossBase boss)
         {
             Vector2 offset = Random.insideUnitCircle * _data.AimRadius;
@@ -84,10 +110,10 @@ namespace CharacterKit.Boss
 
         private void SetShield(BossBase boss, bool up)
         {
-            _shieldUp = up;
             boss.Health.IsInvulnerable = up;
 
-            if (boss.Shield != null) boss.Shield.SetActive(up);
+            if (boss.Shield != null) 
+                boss.Shield.SetActive(up);
         }
     }
 }

@@ -155,10 +155,12 @@ namespace CharacterKit.Boss
         }
         public bool TryStartAttack()
         {
-            if (Time.time < NextAttackTime) return false;
+            if (Time.time < NextAttackTime) 
+                return false;
 
             IAttackStrategy attack = Brain.Decide(this);
-            if (attack == null) return false;
+            if (attack == null) 
+                return false;
 
             Attack.SetAttack(attack);
             StateMachine.ChangeState(Attack);
@@ -167,7 +169,8 @@ namespace CharacterKit.Boss
         [ContextMenu("Wake")]
         public void Wake()
         {
-            if (!Dormant.IsDormant) return;
+            if (!Dormant.IsDormant) 
+                return;
 
             StartAttackGap();
             StateMachine.ChangeState(Chase);
