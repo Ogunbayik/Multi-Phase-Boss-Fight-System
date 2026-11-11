@@ -8,7 +8,7 @@
   <Project Path="OBUtils.csproj" />
   <Project Path="EditMode.csproj" />
   <Project Path="CharacterKit.Game.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="CharacterKit.Feedback.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="CharacterKit.UI.csproj" />
 </Solution>
