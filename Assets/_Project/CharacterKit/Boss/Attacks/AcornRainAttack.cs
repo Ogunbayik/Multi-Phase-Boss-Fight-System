@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace CharacterKit.Boss
 {
-    public class MeteorRainAttack : IAttackStrategy
+    public class AcornRainAttack : IAttackStrategy
     {
         private enum Stage { Windup, Rain, Recovery }
 
@@ -14,14 +14,14 @@ namespace CharacterKit.Boss
         private float _spawnTimer;
         private float _nextAllowedTime;
 
-        public MeteorRainAttack(MeteorRainData data, LayerMask hitLayers)
+        public AcornRainAttack(MeteorRainData data, LayerMask hitLayers)
         {
             _data = data;
             _hitLayers = hitLayers;
         }
 
-        public string Name => "Meteor";
-        public BossAttackType Type => BossAttackType.MeteorRain;
+        public string Name => "Acorn";
+        public BossAttackType Type => BossAttackType.AcornRain;
 
         public bool CanUse(BossBase boss) => Time.time >= _nextAllowedTime;
 

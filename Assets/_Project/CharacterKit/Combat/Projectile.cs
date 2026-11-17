@@ -7,6 +7,8 @@ namespace CharacterKit.Combat
     public class Projectile : MonoBehaviour
     {
         [SerializeField] private float _radius = 0.3f;
+        [SerializeField] private Vector3 _halfExtents = new Vector3(0.175f, 0.5f, 0.175f);
+        [SerializeField] private Vector3 _offset = new Vector3(0f,0.5f,0f);
 
         private Action<Projectile> _release;
         private GameObject _source;
@@ -35,11 +37,13 @@ namespace CharacterKit.Combat
         {
             float step = _speed * Time.deltaTime;
 
-            if (step <= 0f) 
-                return; 
+            if (step <= 0f)
+                return;
 
-            if (Physics.SphereCast(transform.position, _radius, _direction, out RaycastHit hit,
-                    step, _hitLayers, QueryTriggerInteraction.Ignore))
+            Vector3 castOrigin = transform.position + transform.TransformDirection(_offset);
+
+            if (Physics.BoxCast(castOrigin, _halfExtents, _direction, out RaycastHit hit,
+               transform.rotation, step, _hitLayers, QueryTriggerInteraction.Ignore))
             {
                 IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
 
@@ -53,8 +57,16 @@ namespace CharacterKit.Combat
             transform.position += _direction * step;
             _lifeLeft -= Time.deltaTime;
 
-            if (_lifeLeft <= 0f) 
+            if (_lifeLeft <= 0f)
                 _release?.Invoke(this);
+        }
+
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.DrawWireCube(Vector3.zero + _offset, _halfExtents * 2f);
         }
     }
 }

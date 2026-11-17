@@ -3,25 +3,22 @@ using UnityEngine;
 
 namespace CharacterKit.Boss
 {
-    [RequireComponent(typeof(BossBase))]
     public class BossTelegraph : MonoBehaviour
     {
-        [Header("Renderer References")]
+        private BossBase _boss;
+        private Color _baseColor;
+        private Coroutine _routine;
+
+        [Header("Component References")]
         [SerializeField] private SkinnedMeshRenderer _renderer;
 
         [Header("Color Settings")]
         [SerializeField] private Color _warningColor = Color.yellow;
 
-        private BossBase _boss;
-        private Color _baseColor;
-        private Coroutine _routine;
-
         private void Awake()
         {
-            _boss = GetComponent<BossBase>();
-
-            if (_renderer == null)
-                _renderer = GetComponentInChildren<SkinnedMeshRenderer>();
+            if (_boss == null)
+                _boss = GetComponentInParent<BossBase>();
 
             _baseColor = _renderer.material.color;
         }

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecf56ab00524a5f46abf867ff171c079, type: 3}
-  m_Name: MeteorRainData
+  m_Name: AcornRainData
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.MeteorRainData
   _damage: 20
   _impactRadius: 2.5

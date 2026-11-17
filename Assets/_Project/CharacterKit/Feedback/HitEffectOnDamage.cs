@@ -3,17 +3,28 @@ using UnityEngine;
 
 namespace CharacterKit.Feedback
 {
-    [RequireComponent(typeof(Health))]
     public class HitEffectOnDamage : MonoBehaviour
     {
+        [Header("Spawner References")]
         [SerializeField] private EffectSpawner _spawner;
-        [SerializeField] private PooledEffect _effect;
+
+
+        [Header("VFX References")]
+        [SerializeField] private PooledEffect _hitEffect;
+
+        [Header("Offset Settings")]
         [Tooltip("Efektin doğduğu yükseklik (göğüs hizası).")]
         [SerializeField] private float _heightOffset = 1.2f;
 
         private Health _health;
 
-        private void Awake() => _health = GetComponent<Health>();
+        private void Awake()
+        {
+            if (_spawner == null)
+                _spawner = FindAnyObjectByType<EffectSpawner>();
+
+            _health = GetComponentInParent<Health>();
+        }
         private void OnEnable() => _health.OnTakeDamage += HandleDamage;
         private void OnDisable() => _health.OnTakeDamage -= HandleDamage;
 
@@ -30,7 +41,7 @@ namespace CharacterKit.Feedback
                 ? Quaternion.LookRotation(toAttacker)
                 : Quaternion.identity;
 
-            _spawner.Spawn(_effect, position, rotation);
+            _spawner.Spawn(_hitEffect, position, rotation);
         }
     }
 }

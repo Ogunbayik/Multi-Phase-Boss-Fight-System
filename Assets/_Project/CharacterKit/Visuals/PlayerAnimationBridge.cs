@@ -76,7 +76,7 @@ namespace CharacterKit.Visuals
                 return;
 
             float speed = data.TotalTime > 0f ? data.AnimationLength / data.TotalTime : 1f;
-            _animator.SetFloat(PlayerAnimations.ATTACK_SPEED_HASH, speed);
+            //_animator.SetFloat(PlayerAnimations.ATTACK_SPEED_HASH, speed);
 
             Play(data.AnimationHash);
 

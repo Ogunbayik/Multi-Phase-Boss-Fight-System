@@ -5,6 +5,6 @@ namespace CharacterKit.Boss
         Swing,
         Charge,
         Ranged,
-        MeteorRain
+        AcornRain
     }
 }

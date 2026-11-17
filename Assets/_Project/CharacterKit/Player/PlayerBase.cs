@@ -20,6 +20,8 @@ namespace CharacterKit.Player
         [Header("Transform References")]
         [SerializeField] private Transform _cameraTransform;
 
+
+
         public PlayerConfig Config => _config;
         public PlayerInputReader InputReader { get; private set; }
         public PlayerMotor Motor { get; private set; }
@@ -41,6 +43,7 @@ namespace CharacterKit.Player
 
             if (_cameraTransform == null && Camera.main != null)
                 _cameraTransform = Camera.main.transform;
+
 
             Motor.Initialize(_config, _cameraTransform);
 

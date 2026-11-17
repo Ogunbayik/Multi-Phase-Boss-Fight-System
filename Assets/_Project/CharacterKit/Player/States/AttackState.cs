@@ -16,7 +16,6 @@ namespace CharacterKit.Player
         private bool HasNextAttack => _comboIndex + 1 < Owner.Config.LightCombo.Length;
 
         public override void Enter() => StartAttack(0);
-
         public override void Tick(float deltaTime)
         {
             _elapsed += deltaTime;
@@ -67,4 +66,5 @@ namespace CharacterKit.Player
                 Owner.Motor.SnapRotation(input);
         }
     }
+
 }

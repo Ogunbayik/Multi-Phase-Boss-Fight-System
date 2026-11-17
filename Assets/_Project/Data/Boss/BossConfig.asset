@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BossConfig
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.BossConfig
   _moveSpeed: 2.2
-  _rotationSpeed: 60
+  _rotationSpeed: 75
   _gravity: -25
   _detectionRange: 15
   _stoppingDistance: 2.5

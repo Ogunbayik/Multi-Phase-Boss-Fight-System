@@ -5,8 +5,10 @@ using UnityEngine;
 namespace CharacterKit.Boss
 {
     // Yerde uyarı alanı gösterir, gövdesi düşer, çarpınca alan hasarı verir.
-    public class Meteor : MonoBehaviour
+    public class Acorn : MonoBehaviour
     {
+        public event Action<Vector3> OnImpact;
+
         [SerializeField] private Transform _marker;
         [SerializeField] private Transform _markerFill;
         [SerializeField] private Transform _body;
@@ -14,7 +16,7 @@ namespace CharacterKit.Boss
 
         private readonly MeleeHitDetector _hitDetector = new MeleeHitDetector();
 
-        private Action<Meteor> _release;
+        private Action<Acorn> _release;
         private GameObject _source;
         private LayerMask _hitLayers;
         private Vector3 _impactPoint;
@@ -23,7 +25,7 @@ namespace CharacterKit.Boss
         private float _delay;
         private float _elapsed;
 
-        public void SetReleaseCallback(Action<Meteor> release) => _release = release;
+        public void SetReleaseCallback(Action<Acorn> release) => _release = release;
 
         public void Launch(Vector3 impactPoint, float delay, float radius, float damage,
                            LayerMask hitLayers, GameObject source)
@@ -61,6 +63,7 @@ namespace CharacterKit.Boss
                 return;
 
             _hitDetector.Detect(_impactPoint, _impactPoint, _radius, _damage, _hitLayers, _source);
+            OnImpact?.Invoke(_impactPoint);
             _release?.Invoke(this);
         }
     }
