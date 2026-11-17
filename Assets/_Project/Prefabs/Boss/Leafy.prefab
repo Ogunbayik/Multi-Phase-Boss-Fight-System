@@ -306,7 +306,6 @@ GameObject:
   - component: {fileID: 5704868717969228502}
   - component: {fileID: 5509604666372076594}
   - component: {fileID: 3374653147296438230}
-  - component: {fileID: 8192488980753990931}
   m_Layer: 6
   m_Name: Leafy
   m_TagString: Untagged
@@ -435,7 +434,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a7910448eee7f549b9e2f022ed6ed94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CharacterKit.Combat::CharacterKit.Combat.ProjectileLauncher
-  _prefab: {fileID: 1573491330326652272, guid: beb215c6833d9a34cb54648e1ced4041, type: 3}
+  _prefab: {fileID: 2369511914925042142, guid: 119b6bb289ac2914487b1ce473dd243b, type: 3}
   _muzzle: {fileID: 7203705014668723597}
   _defaultCapacity: 8
   _maxSize: 32
@@ -451,7 +450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a7939dc58f21074db10d126f5fa18d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.MeteorLauncher
-  _prefab: {fileID: 6713499450616247494, guid: fd67d7f4cc245ec41bc8c77dd94ad691, type: 3}
+  _prefab: {fileID: 2299119331177873206, guid: e4a73bbe7a279e74cbe8cb5099bf0b0d, type: 3}
   _defaultCapacity: 12
   _maxSize: 40
 --- !u!114 &3374653147296438230
@@ -466,22 +465,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2818d1d74c18cfc4abad7d27d4e828c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CharacterKit.Combat::CharacterKit.Combat.DamageLogger
---- !u!114 &8192488980753990931
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 817435121934378058}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d066a72ca2f8fa48af0bc3e88bb7b5a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: CharacterKit.Visuals::CharacterKit.Visuals.BossAnimationBridge
-  _boss: {fileID: 0}
-  _animator: {fileID: 0}
-  _crossFadeDuration: 0.15
-  _speedDamp: 0.1
 --- !u!1 &842052750303387444
 GameObject:
   m_ObjectHideFlags: 0
@@ -819,6 +802,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3023920987453255250}
   - component: {fileID: 1514851032178676385}
+  - component: {fileID: 7291983451862272770}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -865,6 +849,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7291983451862272770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741207515981210769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d066a72ca2f8fa48af0bc3e88bb7b5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CharacterKit.Visuals::CharacterKit.Visuals.BossAnimationBridge
+  _crossFadeDuration: 0.15
+  _speedDamp: 0.1
 --- !u!1 &1841377795036036334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1783,6 +1781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21a0912cb37819f4cbd476e101d88252, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.BossTelegraph
+  _renderer: {fileID: 0}
   _warningColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &5143104836674020324
 GameObject:

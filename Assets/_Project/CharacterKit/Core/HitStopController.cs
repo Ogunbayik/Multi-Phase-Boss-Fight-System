@@ -5,6 +5,7 @@ namespace CharacterKit.Core
 {
     public class HitStopController : MonoBehaviour
     {
+        [Header("Frozen Settings")]
         [Tooltip("Hitstop sırasındaki zaman ölçeği. 0 tam donma, 0.05 çok yavaş çekim.")]
         [SerializeField, Range(0f, 0.2f)] private float _frozenTimeScale = 0f;
 
@@ -18,7 +19,6 @@ namespace CharacterKit.Core
 
             float end = Time.unscaledTime + duration;
 
-            // Zaten donukken yeni vuruş gelirse süreyi uzat, yeniden başlatma.
             if (_routine != null)
             {
                 _endTime = Mathf.Max(_endTime, end);

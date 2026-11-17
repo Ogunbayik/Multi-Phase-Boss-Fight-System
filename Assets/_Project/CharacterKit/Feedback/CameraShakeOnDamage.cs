@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace CharacterKit.Feedback
 {
-    [RequireComponent(typeof(Health))]
     [RequireComponent(typeof(CinemachineImpulseSource))]
     public class CameraShakeOnDamage : MonoBehaviour
     {
@@ -18,7 +17,9 @@ namespace CharacterKit.Feedback
 
         private void Awake()
         {
-            _health = GetComponent<Health>();
+            if (_health == null)
+                _health = GetComponentInParent<Health>();
+            
             _impulseSource = GetComponent<CinemachineImpulseSource>();
         }
 

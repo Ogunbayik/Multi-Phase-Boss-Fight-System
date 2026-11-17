@@ -8,7 +8,10 @@ namespace CharacterKit.Boss
     {
         public event Action<Vector3> OnImpact;
 
+        [Header("Projectile References")]
         [SerializeField] private Acorn _prefab;
+
+        [Header("Pool Settings")]
         [SerializeField] private int _defaultCapacity = 12;
         [SerializeField] private int _maxSize = 40;
 

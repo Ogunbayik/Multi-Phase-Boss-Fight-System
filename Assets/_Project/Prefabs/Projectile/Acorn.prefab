@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 6762323324756817463}
   - component: {fileID: 933708488045311196}
   m_Layer: 0
-  m_Name: Visual
+  m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -317,7 +317,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35f3ac2513bf32840a4eb2c62a9212e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.Acorn
+  _model: {fileID: 2502980883562904116}
   _marker: {fileID: 1031308985505166543}
   _markerFill: {fileID: 3214680181634495139}
-  _body: {fileID: 2502980883562904116}
   _startHeight: 18

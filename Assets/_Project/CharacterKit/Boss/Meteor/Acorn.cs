@@ -9,9 +9,13 @@ namespace CharacterKit.Boss
     {
         public event Action<Vector3> OnImpact;
 
+
+        [Header("Transform References")]
+        [SerializeField] private Transform _model;
         [SerializeField] private Transform _marker;
         [SerializeField] private Transform _markerFill;
-        [SerializeField] private Transform _body;
+
+        [Header("Spawn Settings")]
         [SerializeField] private float _startHeight = 18f;
 
         private readonly MeleeHitDetector _hitDetector = new MeleeHitDetector();
@@ -45,7 +49,7 @@ namespace CharacterKit.Boss
             float diameter = radius * 2f;
             _marker.localScale = new Vector3(diameter, 0.01f, diameter);
             _markerFill.localScale = new Vector3(0f, 0.02f, 0f);
-            _body.position = impactPoint + Vector3.up * _startHeight;
+            _model.position = impactPoint + Vector3.up * _startHeight;
         }
 
         private void Update()
@@ -57,7 +61,7 @@ namespace CharacterKit.Boss
 
             // İç disk uyarı süresince dolar, gövde hızlanarak düşer.
             _markerFill.localScale = new Vector3(diameter * t, 0.02f, diameter * t);
-            _body.position = Vector3.Lerp(_impactPoint + Vector3.up * _startHeight, _impactPoint, t * t);
+            _model.position = Vector3.Lerp(_impactPoint + Vector3.up * _startHeight, _impactPoint, t * t);
 
             if (t < 1f) 
                 return;

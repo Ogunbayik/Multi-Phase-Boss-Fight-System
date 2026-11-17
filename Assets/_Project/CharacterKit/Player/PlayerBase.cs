@@ -9,7 +9,6 @@ namespace CharacterKit.Player
     [RequireComponent(typeof(PlayerInputReader))]
     [RequireComponent(typeof(PlayerMotor))]
     [RequireComponent(typeof(Health))]
-    [RequireComponent(typeof(HitStopController))]
     public class PlayerBase : MonoBehaviour
     {
         public event Action<MeleeAttackData> OnAttackStarted;
@@ -39,7 +38,7 @@ namespace CharacterKit.Player
             InputReader = GetComponent<PlayerInputReader>();
             Motor = GetComponent<PlayerMotor>();
             Health = GetComponent<Health>();
-            HitStop = GetComponent<HitStopController>();
+            HitStop = GetComponentInChildren<HitStopController>();
 
             if (_cameraTransform == null && Camera.main != null)
                 _cameraTransform = Camera.main.transform;
@@ -62,7 +61,6 @@ namespace CharacterKit.Player
         }
         private void HandleDied() => StateMachine.ChangeState(Dead);
         public void RaiseAttackStarted(MeleeAttackData data) => OnAttackStarted?.Invoke(data);
-
         private void OnDrawGizmosSelected()
         {
             if (_config == null || _config.LightCombo == null) return;

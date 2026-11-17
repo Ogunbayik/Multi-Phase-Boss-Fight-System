@@ -7,21 +7,22 @@ namespace CharacterKit.Visuals
     [DefaultExecutionOrder(100)]
     public class BossAnimationBridge : MonoBehaviour
     {
-        [SerializeField] private BossBase _boss;
-        [SerializeField] private Animator _animator;
+        [Header("Animation Settings")]
         [SerializeField] private float _crossFadeDuration = 0.15f;
         [SerializeField] private float _speedDamp = 0.1f;
 
+        private BossBase _boss;
+        private Animator _animator;
         private CharacterController _controller;
         private int _currentHash;
 
         private void Awake()
         {
             if (_boss == null) 
-                _boss = GetComponent<BossBase>();
+                _boss = GetComponentInParent<BossBase>();
 
             if (_animator == null) 
-                _animator = GetComponentInChildren<Animator>();
+                _animator = GetComponent<Animator>();
 
             _controller = _boss.GetComponent<CharacterController>();
             _animator.applyRootMotion = false;

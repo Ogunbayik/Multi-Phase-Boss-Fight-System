@@ -3,14 +3,13 @@ using UnityEngine;
 
 namespace CharacterKit.Combat
 {
-    // Düz uçan mermi. Hasarı SphereCast ile verir, fizik motoruna ve Rigidbody'ye ihtiyaç duymaz.
-    public class Projectile : MonoBehaviour
+    public class Leaf : MonoBehaviour
     {
-        [SerializeField] private float _radius = 0.3f;
+        [Header("BoxCast Settings")]
         [SerializeField] private Vector3 _halfExtents = new Vector3(0.175f, 0.5f, 0.175f);
         [SerializeField] private Vector3 _offset = new Vector3(0f,0.5f,0f);
 
-        private Action<Projectile> _release;
+        private Action<Leaf> _release;
         private GameObject _source;
         private LayerMask _hitLayers;
         private Vector3 _direction;
@@ -18,7 +17,7 @@ namespace CharacterKit.Combat
         private float _speed;
         private float _lifeLeft;
 
-        public void SetReleaseCallback(Action<Projectile> release) => _release = release;
+        public void SetReleaseCallback(Action<Leaf> release) => _release = release;
 
         public void Launch(Vector3 position, Vector3 direction, float damage, float speed,
                            float lifetime, LayerMask hitLayers, GameObject source)

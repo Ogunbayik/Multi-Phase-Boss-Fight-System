@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5398749641484536814}
   - component: {fileID: 2369511914925042142}
   m_Layer: 0
-  m_Name: LeafProjectile
+  m_Name: Leaf
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

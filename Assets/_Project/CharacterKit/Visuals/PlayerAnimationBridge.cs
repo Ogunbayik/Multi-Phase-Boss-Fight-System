@@ -8,24 +8,22 @@ namespace CharacterKit.Visuals
     // Oyuncunun durum değişimlerini ve saldırılarını Animator'a çevirir.
     // PlayerBase'den sonra çalışması için yürütme sırası yüksek.
     [DefaultExecutionOrder(100)]
-    [RequireComponent(typeof(PlayerBase))]
     public class PlayerAnimationBridge : MonoBehaviour
     {
-        [Header("References")]
-        [SerializeField] private Animator _animator;
-
-        [Header("Settings")]
+        [Header("Animation Settings")]
         [SerializeField] private float _crossFadeDuration = 0.1f;
         [SerializeField] private float _speedDampTime = 0.1f;
 
         private PlayerBase _player;
+        private Animator _animator;
 
         private void Awake()
         {
-            _player = GetComponent<PlayerBase>();
+            if (_player == null)
+                _player = GetComponentInParent<PlayerBase>();
 
             if (_animator == null)
-                _animator = GetComponentInChildren<Animator>();
+                _animator = GetComponent<Animator>();
 
             // Hareketi kod yönetiyor, animasyon karakteri kaydırmasın.
             _animator.applyRootMotion = false;

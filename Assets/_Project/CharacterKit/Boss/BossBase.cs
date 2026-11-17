@@ -16,7 +16,7 @@ namespace CharacterKit.Boss
         public event Action<float> OnTelegraphStarted;
         public event Action OnWoke;
 
-        [Header("Boss References")]
+        [Header("Config References")]
         [SerializeField] private BossConfig _config;
 
         [Header("Transform References")]
@@ -32,7 +32,7 @@ namespace CharacterKit.Boss
         public BossMotor Motor { get; private set; }
         public Health Health { get; private set; }
         public StateMachine StateMachine { get; private set; }
-        public ProjectileLauncher Launcher { get; private set; }
+        public LeafLauncher Launcher { get; private set; }
         public AcornLauncher Meteors { get; private set; }
         public BossShield Shield { get; private set; }
 
@@ -60,7 +60,7 @@ namespace CharacterKit.Boss
         {
             Motor = GetComponent<BossMotor>();
             Health = GetComponent<Health>();
-            Launcher = GetComponent<ProjectileLauncher>();
+            Launcher = GetComponent<LeafLauncher>();
             Meteors = GetComponent<AcornLauncher>();
             Shield = GetComponentInChildren<BossShield>();
 
