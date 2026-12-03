@@ -72,5 +72,13 @@ namespace CharacterKit.Player
                 Gizmos.DrawWireSphere(attack.GetHitCenter(transform), attack.Radius);
             }
         }
+        public void LockPlayer()
+        {
+            Debug.Log("Player Locked!");
+        }
+        public void UnlockPlayer()
+        {
+            Debug.Log("Player Unlocked!");
+        }
     }
 }

@@ -18,7 +18,7 @@ MonoBehaviour:
   _dodgeSpeed: 5
   _dodgeDuration: 1
   _dodgeCooldown: 0.3
-  _dodgeInvulnerableTime: 0.25
+  _dodgeInvulnerableTime: 0.75
   _lightCombo:
   - {fileID: 11400000, guid: 131807f2edfd9974f92331095e8fa182, type: 2}
   - {fileID: 11400000, guid: fd2cd79478dfbf946b338dccd3982760, type: 2}

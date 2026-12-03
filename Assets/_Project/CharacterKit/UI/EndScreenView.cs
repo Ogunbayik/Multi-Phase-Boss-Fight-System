@@ -1,15 +1,18 @@
 using System.Collections;
-using CharacterKit.Game;
 using UnityEngine;
+using CharacterKit.Core;
 
 namespace CharacterKit.UI
 {
     [RequireComponent(typeof(CanvasGroup))]
     public class EndScreenView : MonoBehaviour
     {
-        [SerializeField] private EncounterController _encounter;
+        [Header("Panel References")]
         [SerializeField] private GameObject _victoryPanel;
         [SerializeField] private GameObject _defeatPanel;
+
+
+        [Header("Fade Settings")]
         [SerializeField] private float _fadeDuration = 0.6f;
 
         private CanvasGroup _group;
@@ -21,17 +24,13 @@ namespace CharacterKit.UI
             _victoryPanel.SetActive(false);
             _defeatPanel.SetActive(false);
         }
-
-        private void OnEnable() => _encounter.OnEncounterEnded += HandleEnded;
-        private void OnDisable() => _encounter.OnEncounterEnded -= HandleEnded;
-
-        private void HandleEnded(EncounterResult result)
+        public void HandleShowScreen(EncounterResult result)
         {
             _victoryPanel.SetActive(result == EncounterResult.Victory);
             _defeatPanel.SetActive(result == EncounterResult.Defeat);
+
             StartCoroutine(FadeIn());
         }
-
         private IEnumerator FadeIn()
         {
             float elapsed = 0f;

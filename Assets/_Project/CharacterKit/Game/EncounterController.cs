@@ -1,19 +1,14 @@
 using System;
 using System.Collections;
 using CharacterKit.Combat;
+using CharacterKit.UI;
+using CharacterKit.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace CharacterKit.Game
 {
-    public enum EncounterResult
-    {
-        Ongoing,
-        Victory,
-        Defeat
-    }
-
     public class EncounterController : MonoBehaviour
     {
         [Header("References")]
@@ -25,9 +20,11 @@ namespace CharacterKit.Game
         [SerializeField] private float _victoryDelay = 1.5f;
         [SerializeField] private float _defeatDelay = 1f;
 
-        public EncounterResult Result { get; private set; } = EncounterResult.Ongoing;
 
-        public event Action<EncounterResult> OnEncounterEnded;
+        [Header("UI References")]
+        [SerializeField] private EndScreenView _endScreenView;
+
+        public EncounterResult Result { get; private set; } = EncounterResult.Ongoing;
 
         private void OnEnable()
         {
@@ -46,19 +43,20 @@ namespace CharacterKit.Game
             _restartAction.action.performed -= HandleRestart;
             _restartAction.action.Disable();
         }
+        private void HandlePlayerDied() => Finish(EncounterResult.Defeat);
+        private void HandleBossDied() => Finish(EncounterResult.Victory);
 
-        private void HandlePlayerDied() => Finish(EncounterResult.Defeat, _defeatDelay);
-        private void HandleBossDied() => Finish(EncounterResult.Victory, _victoryDelay);
-
-        private void Finish(EncounterResult result, float delay)
+        private void Finish(EncounterResult result)
         {
             if (Result != EncounterResult.Ongoing) 
                 return;
 
             Result = result;
-            StartCoroutine(ShowResult(delay));
-        }
+            _endScreenView.HandleShowScreen(result);
 
+            float duration = Result == EncounterResult.Victory ? _victoryDelay : _defeatDelay;
+            StartCoroutine(ShowResult(duration));
+        }
         private IEnumerator ShowResult(float delay)
         {
             yield return new WaitForSecondsRealtime(delay);
@@ -68,13 +66,12 @@ namespace CharacterKit.Game
                 _restartAction.action.Enable();
                 _restartAction.action.performed += HandleRestart;
             }
-
-            OnEncounterEnded?.Invoke(Result);
         }
-
         private void HandleRestart(InputAction.CallbackContext context)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 }
+
+

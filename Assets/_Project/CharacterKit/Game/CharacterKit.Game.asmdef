@@ -3,7 +3,12 @@
     "rootNamespace": "CharacterKit.Game",
     "references": [
         "GUID:e069f004e9023a440a875f1ad24cbebc",
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:dcb2706d2d2c4bd4682d73fe81dc9ae2",
+        "GUID:598603a09dba1e74d82706b85c3fa6f3",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:a4666caf389779a478989037287d6aa1",
+        "GUID:e1ce4bb02361a5541a62e50bc8b58b48"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
