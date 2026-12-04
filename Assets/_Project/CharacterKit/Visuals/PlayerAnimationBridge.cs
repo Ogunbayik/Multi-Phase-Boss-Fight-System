@@ -28,13 +28,12 @@ namespace CharacterKit.Visuals
             // Hareketi kod yönetiyor, animasyon karakteri kaydırmasın.
             _animator.applyRootMotion = false;
         }
-
         private void OnEnable()
         {
             _player.StateMachine.OnStateChanged += HandleStateChanged;
             _player.OnAttackStarted += HandleAttackStarted;
+            _player.OnCutsceneStarted += HandleCutsceneStarted;
         }
-
         private void OnDisable()
         {
             _player.StateMachine.OnStateChanged -= HandleStateChanged;
@@ -55,7 +54,6 @@ namespace CharacterKit.Visuals
 
             _animator.SetFloat(PlayerAnimations.SPEED_HASH, normalizedSpeed, _speedDampTime, Time.deltaTime);
         }
-
         private void HandleStateChanged(IState previous, IState next)
         {
             // Saldırı animasyonları HandleAttackStarted'dan gelir, combo adımı başına bir tane.
@@ -80,6 +78,7 @@ namespace CharacterKit.Visuals
 
             Debug.Log($"Attack anim: {data.AnimationClip.name}, speed: {speed:0.00}");
         }
+        private void HandleCutsceneStarted() => Play(PlayerAnimations.LOCOMOTION_HASH);
         private void Play(int stateHash)
         {
             _animator.CrossFadeInFixedTime(stateHash, _crossFadeDuration);

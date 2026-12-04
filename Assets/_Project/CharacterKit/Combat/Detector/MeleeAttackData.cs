@@ -51,9 +51,6 @@ namespace CharacterKit.Combat
             }
         }
         private void OnValidate() => _animationHash = 0;
-
-     
-
         public Vector3 GetHitCenter(Transform origin)
         {
             return origin.position + origin.forward * _range + Vector3.up * _heightOffset;

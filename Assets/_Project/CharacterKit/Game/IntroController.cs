@@ -47,8 +47,9 @@ namespace CharacterKit.Game
         }
         private async UniTask PlayIntro()
         {
-            Debug.Log("Lock Player!");
-            _player.LockPlayer();
+            //Boss starting dormantState..
+            _player.EnterCutscene();
+
             await _fadeScreenView.FadeToBlack();
 
             var done = new UniTaskCompletionSource();
@@ -63,7 +64,8 @@ namespace CharacterKit.Game
 
             _director.stopped -= OnStopped;
 
-            _player.UnlockPlayer();
+            _player.ExitCutscene();
+            _boss.ExitCutscene();
         }
     }
 }

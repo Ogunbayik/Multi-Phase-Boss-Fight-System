@@ -186,6 +186,10 @@ namespace CharacterKit.Boss
             if (clip != null) 
                 OnAnimationRequested?.Invoke(clip, duration > 0f ? clip.length / duration : 1f);
         }
+        public void ExitCutscene()
+        {
+            StateMachine.ChangeState(Chase);
+        }
     }
 
 }

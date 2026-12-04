@@ -12,6 +12,7 @@ namespace CharacterKit.Player
     public class PlayerBase : MonoBehaviour
     {
         public event Action<MeleeAttackData> OnAttackStarted;
+        public event Action OnCutsceneStarted;
 
         [Header("Player References")]
         [SerializeField] private PlayerConfig _config;
@@ -32,6 +33,7 @@ namespace CharacterKit.Player
         public DodgeState Dodge { get; private set; }
         public DeadState Dead { get; private set; }
         public AttackState Attack { get; private set; }
+        public CutsceneState Cutscene { get; private set; }
 
         private void Awake()
         {
@@ -43,7 +45,6 @@ namespace CharacterKit.Player
             if (_cameraTransform == null && Camera.main != null)
                 _cameraTransform = Camera.main.transform;
 
-
             Motor.Initialize(_config, _cameraTransform);
 
             StateMachine = new StateMachine();
@@ -51,6 +52,7 @@ namespace CharacterKit.Player
             Dodge = new DodgeState(this);
             Dead = new DeadState(this);
             Attack = new AttackState(this);
+            Cutscene = new CutsceneState(this);
         }
         private void Start() => StateMachine.Initialize(Locomotion);
         private void OnEnable() => Health.OnDied += HandleDied;
@@ -72,13 +74,17 @@ namespace CharacterKit.Player
                 Gizmos.DrawWireSphere(attack.GetHitCenter(transform), attack.Radius);
             }
         }
-        public void LockPlayer()
+        public void EnterCutscene()
         {
-            Debug.Log("Player Locked!");
+            StateMachine.ChangeState(Cutscene);
+            OnCutsceneStarted?.Invoke();
         }
-        public void UnlockPlayer()
+        public void ExitCutscene()
         {
-            Debug.Log("Player Unlocked!");
+            if (Health.IsDead)
+                return;
+
+            StateMachine.ChangeState(Locomotion);
         }
     }
 }
