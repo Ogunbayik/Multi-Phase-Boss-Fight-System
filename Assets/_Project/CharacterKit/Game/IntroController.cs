@@ -1,16 +1,26 @@
-using UnityEngine;
-using CharacterKit.Core;
-using CharacterKit.UI;
-using CharacterKit.Player;
 using CharacterKit.Boss;
-using UnityEngine.Playables;
+using CharacterKit.Core;
+using CharacterKit.Player;
+using CharacterKit.UI;
 using Cysharp.Threading.Tasks;
+using System.Threading;
+using UnityEngine;
+using UnityEngine.Playables;
 
 namespace CharacterKit.Game
 {
+    [RequireComponent(typeof(PlayableDirector))]
     public class IntroController : MonoBehaviour
     {
         private PlayableDirector _director;
+
+        [Header("Environment References")]
+        [SerializeField] private EnvironmentController _environmentController;
+
+
+        [Header("Camera References")]
+        [SerializeField] private CameraController _cameraController;
+
 
         [Header("Trigger References")]
         [SerializeField] private IntroTriggerZone _introZone;
@@ -47,22 +57,34 @@ namespace CharacterKit.Game
         }
         private async UniTask PlayIntro()
         {
+            CancellationToken token = destroyCancellationToken;
+
             //Boss starting dormantState..
             _player.EnterCutscene();
 
             await _fadeScreenView.FadeToBlack();
 
+            await UniTask.Delay(System.TimeSpan.FromSeconds(1f), cancellationToken: token);
+
             var done = new UniTaskCompletionSource();
             void OnStopped(PlayableDirector _) => done.TrySetResult();
             _director.stopped += OnStopped;
 
+            _environmentController.EnterCutscene();
+            _cameraController.EnterCutscene();
             _director.time = 0;
             _director.Play();
+            _director.Evaluate();
+
             await _fadeScreenView.FadeFromBlack();
 
-            await done.Task;
+            await done.Task.AttachExternalCancellation(token);
 
             _director.stopped -= OnStopped;
+
+            _environmentController.ExitCutscene();
+
+            await _cameraController.ExitCutsceneAsync(token);
 
             _player.ExitCutscene();
             _boss.ExitCutscene();
