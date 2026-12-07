@@ -34,7 +34,7 @@ namespace CharacterKit.Boss
             GUI.Label(new Rect(_position.x + 8f, _position.y + 4f, width - 16f, 20f),
                 $"{state}   distance: {_boss.DistanceToTarget:0.0}");
 
-            string phase = _phases != null ? (_phases.PhaseIndex + 1).ToString() : "-";
+            string phase = _phases != null ? (_boss.PhaseIndex + 1).ToString() : "-";
             GUI.Label(new Rect(_position.x + 8f, _position.y + 4f, width - 16f, 20f),
                 $"{state}   distance: {_boss.DistanceToTarget:0.0}   phase: {phase}");
 

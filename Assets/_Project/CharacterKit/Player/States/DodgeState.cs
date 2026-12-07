@@ -33,8 +33,6 @@ namespace CharacterKit.Player
 
             if (_elapsed >= Owner.Config.DodgeDuration)
                 Owner.StateMachine.ChangeState(Owner.Locomotion);
-
-            Debug.Log($"i-frame: {Owner.Health.IsInvulnerable}");
         }
         public override void Exit()
         {

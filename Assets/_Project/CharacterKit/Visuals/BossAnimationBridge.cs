@@ -32,11 +32,13 @@ namespace CharacterKit.Visuals
         {
             _boss.StateMachine.OnStateChanged += HandleStateChanged;
             _boss.OnAnimationRequested += HandleAnimationRequested;
+            _boss.OnPhaseTransitionStarted += OnPhaseTransitionStarted;
         }
         private void OnDisable()
         {
             _boss.StateMachine.OnStateChanged -= HandleStateChanged;
             _boss.OnAnimationRequested -= HandleAnimationRequested;
+            _boss.OnPhaseTransitionStarted -= OnPhaseTransitionStarted;
         }
 
         private void Update()
@@ -62,6 +64,11 @@ namespace CharacterKit.Visuals
                 PlayState(BossAnimations.PhaseTransition);
             else if (next == _boss.Idle || next == _boss.Standby)
                 PlayState(BossAnimations.Idle);
+        }
+        private void OnPhaseTransitionStarted(BossPhaseData data)
+        {
+            Debug.Log("Phase Index: " + data.PhaseIndex);
+            Play(BossAnimations.PowerUp);
         }
         private void PlayState(int hash)
         {

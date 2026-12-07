@@ -14,7 +14,8 @@ namespace CharacterKit.Boss
     {
         public event Action<AnimationClip, float> OnAnimationRequested;
         public event Action<float> OnTelegraphStarted;
-        public event Action OnWoke;
+        public event Action<BossPhaseData> OnPhaseTransitionStarted;
+        public event Action<int> OnPhaseTransitionFinished;
 
         [Header("Config References")]
         [SerializeField] private BossConfig _config;
@@ -54,6 +55,7 @@ namespace CharacterKit.Boss
             _target != null ? (_target.position - transform.position).Flat().normalized : transform.forward;
 
         public float NextAttackTime { get; private set; }
+        public int PhaseIndex { get; set; }
         private Health _targetHealth;
 
         private void Awake()
@@ -166,16 +168,6 @@ namespace CharacterKit.Boss
             StateMachine.ChangeState(Attack);
             return true;
         }
-        [ContextMenu("Wake")]
-        public void Wake()
-        {
-            if (!Dormant.IsDormant) 
-                return;
-
-            StartAttackGap();
-            StateMachine.ChangeState(Chase);
-            OnWoke?.Invoke();
-        }
         public void RaiseAnimation(AnimationClip clip, float speed = 1f)
         {
             if (clip != null) 
@@ -186,6 +178,8 @@ namespace CharacterKit.Boss
             if (clip != null) 
                 OnAnimationRequested?.Invoke(clip, duration > 0f ? clip.length / duration : 1f);
         }
+        public void RaisePhaseTransitionStarted(BossPhaseData phaseData) => OnPhaseTransitionStarted?.Invoke(phaseData);
+        public void RaisePhaseTransitionFinished(int phaseIndex) => OnPhaseTransitionFinished?.Invoke(phaseIndex);
         public void ExitCutscene()
         {
             StateMachine.ChangeState(Chase);

@@ -12,15 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 345d510fea95e0e438f71f377c0f0f7d, type: 3}
   m_Name: Phase2
   m_EditorClassIdentifier: CharacterKit.Boss::CharacterKit.Boss.BossPhaseData
+  _phaseIndex: 2
   _healthThreshold: 0.6
-  _transitionDuration: 1.5
+  _transitionDuration: 3
   _moveSpeedMultiplier: 1.2
   _attackWeights:
   - _type: 0
-    _weight: 0.8
+    _weight: 1
   - _type: 1
-    _weight: 1.2
+    _weight: 0.75
   - _type: 2
     _weight: 1
   - _type: 3
-    _weight: 1
+    _weight: 0
+  _sunLightColor: {r: 1, g: 0.8352941, b: 0.6156863, a: 1}

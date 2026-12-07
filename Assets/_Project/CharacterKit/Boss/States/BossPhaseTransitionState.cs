@@ -14,6 +14,7 @@ namespace CharacterKit.Boss
             _elapsed = 0f;
             Owner.Health.IsInvulnerable = true;
             Owner.RaiseTelegraph(Owner.CurrentPhase.TransitionDuration);
+            Owner.RaisePhaseTransitionStarted(Owner.CurrentPhase);
         }
 
         public override void Tick(float deltaTime)
@@ -30,6 +31,7 @@ namespace CharacterKit.Boss
         public override void Exit()
         {
             Owner.Health.IsInvulnerable = false;
+            Owner.RaisePhaseTransitionFinished(Owner.PhaseIndex);
         }
     }
 }

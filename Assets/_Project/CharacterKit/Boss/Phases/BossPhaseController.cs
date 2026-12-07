@@ -13,8 +13,6 @@ namespace CharacterKit.Boss
         private Health _health;
         private int _phaseIndex = -1;
 
-        public int PhaseIndex => _phaseIndex;
-
         public event Action<int> OnPhaseChanged;
 
         private void Awake()
@@ -22,7 +20,6 @@ namespace CharacterKit.Boss
             _boss = GetComponent<BossBase>();
             _health = GetComponent<Health>();
         }
-
         private void OnEnable() => _health.OnHealthChanged += HandleHealthChanged;
         private void OnDisable() => _health.OnHealthChanged -= HandleHealthChanged;
 
@@ -33,7 +30,8 @@ namespace CharacterKit.Boss
         private void Evaluate(float current, float max)
         {
             BossPhaseData[] phases = _boss.Config.Phases;
-            if (phases == null || phases.Length == 0 || _health.IsDead) return;
+            if (phases == null || phases.Length == 0 || _health.IsDead) 
+                return;
 
             float fraction = current / max;
             int target = -1;
@@ -41,10 +39,12 @@ namespace CharacterKit.Boss
             // Fazlar eşiği büyükten küçüğe sıralı olmalı.
             for (int i = 0; i < phases.Length; i++)
             {
-                if (fraction <= phases[i].HealthThreshold) target = i;
+                if (fraction <= phases[i].HealthThreshold) 
+                    target = i;
             }
 
-            if (target > _phaseIndex) EnterPhase(target);
+            if (target > _phaseIndex) 
+                EnterPhase(target);
         }
 
         private void EnterPhase(int index)

@@ -75,8 +75,6 @@ namespace CharacterKit.Visuals
             //_animator.SetFloat(PlayerAnimations.ATTACK_SPEED_HASH, speed);
 
             Play(data.AnimationHash);
-
-            Debug.Log($"Attack anim: {data.AnimationClip.name}, speed: {speed:0.00}");
         }
         private void HandleCutsceneStarted() => Play(PlayerAnimations.LOCOMOTION_HASH);
         private void Play(int stateHash)

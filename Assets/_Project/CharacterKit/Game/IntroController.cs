@@ -78,6 +78,8 @@ namespace CharacterKit.Game
 
             await _fadeScreenView.FadeFromBlack();
 
+            RenderSettings.fog = true;
+
             await done.Task.AttachExternalCancellation(token);
 
             _director.stopped -= OnStopped;
