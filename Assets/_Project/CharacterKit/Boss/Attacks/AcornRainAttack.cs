@@ -105,7 +105,7 @@ namespace CharacterKit.Boss
             Vector3 target = boss.Target.position;
             Vector3 impact = new Vector3(target.x + offset.x, boss.Motor.FootY, target.z + offset.y);
 
-            boss.Meteors.Spawn(impact, _data.FallDelay, _data.ImpactRadius, _data.Damage, _hitLayers);
+            boss.AcornLauncher.Spawn(impact, _data.FallDelay, _data.ImpactRadius, _data.Damage, _hitLayers);
         }
 
         private void SetShield(BossBase boss, bool up)

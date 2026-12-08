@@ -5,6 +5,7 @@ namespace CharacterKit.Boss
         Swing,
         Charge,
         Ranged,
-        AcornRain
+        AcornRain,
+        FieldAttack
     }
 }

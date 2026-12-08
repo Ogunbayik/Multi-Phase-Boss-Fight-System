@@ -15,6 +15,15 @@ namespace CharacterKit.Boss
             Owner.Health.IsInvulnerable = true;
             Owner.RaiseTelegraph(Owner.CurrentPhase.TransitionDuration);
             Owner.RaisePhaseTransitionStarted(Owner.CurrentPhase);
+
+            Owner.Field.Begin(
+                center: Owner.transform.position,
+                source: Owner.gameObject,
+                hitLayers: Owner.Config.HitLayers,
+                maxRadius: Owner.Config.FieldRadius,
+                duration: Owner.CurrentPhase.TransitionDuration,
+                damagePerTick: Owner.Config.FieldDamagePerTick,
+                tickInterval: Owner.Config.FieldDamagePerInterval);
         }
 
         public override void Tick(float deltaTime)

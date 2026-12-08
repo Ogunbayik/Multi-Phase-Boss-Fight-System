@@ -1,19 +1,33 @@
 using CharacterKit.Combat;
+using Cysharp.Threading.Tasks;
+using System;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace CharacterKit.Boss
 {
-    // Merkezden büyüyen, içindekilere aralıklı hasar veren alan.
-    // Faz geçişi ve nova saldırısı gibi farklı yerlerden başlatılır, alan hiçbirini bilmez.
     public class ExpandingField : MonoBehaviour
     {
+        private static readonly int RadiusPropertyId = Shader.PropertyToID("Radius");
         private const float GroundOffset = 0.03f;
         private const float MinTickInterval = 0.05f;
 
         [Tooltip("Alanı gösteren düz disk. Scale ile büyür.")]
-        [SerializeField] private Transform _visual;
+        [Header("Visual References")]
+        [SerializeField] private Transform _fieldVisual;
+        [SerializeField] private VisualEffect _rainEffect;
+
+
+        [Header("Animation Settings")]
+        [SerializeField] private float _delayDuration;
+
+
+        [Header("Cylinder Settings")]
+        [SerializeField] private float _fieldScale;
+        [SerializeField] private float _fieldYScale;
 
         private readonly MeleeHitDetector _hitDetector = new MeleeHitDetector();
+
 
         private GameObject _source;
         private LayerMask _hitLayers;
@@ -23,11 +37,19 @@ namespace CharacterKit.Boss
         private float _tickInterval;
         private float _elapsed;
         private float _tickTimer;
+        private float _startRadius;
+        private float _currentRadius;
 
         public bool IsActive { get; private set; }
 
-        private void Awake() => _visual.gameObject.SetActive(false);
-
+        private void Awake() => _rainEffect = GetComponentInChildren<VisualEffect>();
+        private void Start()
+        {
+            _rainEffect.Stop();
+            _fieldVisual.gameObject.SetActive(false);
+            _currentRadius = _rainEffect.GetFloat(RadiusPropertyId);
+            _startRadius = _currentRadius;
+        }
         public void Begin(Vector3 center, GameObject source, LayerMask hitLayers,
                           float maxRadius, float duration, float damagePerTick, float tickInterval)
         {
@@ -41,21 +63,14 @@ namespace CharacterKit.Boss
             _tickTimer = 0f;
 
             transform.position = center + Vector3.up * GroundOffset;
-            SetRadius(0f);
-            _visual.gameObject.SetActive(true);
+            SetRadius(_startRadius);
+            _fieldVisual.gameObject.SetActive(true);
+            _rainEffect.Play();
             IsActive = true;
         }
-
-        // Alanı erken kapatır (saldırı yarıda kesilirse, boss ölürse).
-        public void End()
-        {
-            IsActive = false;
-            _visual.gameObject.SetActive(false);
-        }
-
         private void Update()
         {
-            if (!IsActive) 
+            if (!IsActive)
                 return;
 
             _elapsed += Time.deltaTime;
@@ -75,25 +90,21 @@ namespace CharacterKit.Boss
 
             // Tamamen büyüyünce kendiliğinden kapanır, çağıran unutsa bile sızıntı olmaz.
             if (_elapsed >= _duration)
-                End();
+                End().Forget();
         }
+        public async UniTask End()
+        {
+            await UniTask.Delay(System.TimeSpan.FromSeconds(_delayDuration));
 
+            IsActive = false;
+            _fieldVisual.gameObject.SetActive(false);
+            _rainEffect.Stop();
+        }
         private void SetRadius(float radius)
         {
-            float diameter = radius * 2f;
-            _visual.localScale = new Vector3(diameter, 10f, diameter);
+            float diameter = radius * _fieldScale;
+            _fieldVisual.localScale = new Vector3(diameter, _fieldYScale, diameter);
+            _rainEffect.SetFloat(RadiusPropertyId, radius);
         }
-
-#if UNITY_EDITOR
-        // Play modunda bileşenin sağ üst menüsünden test edilir.
-        [ContextMenu("Test Begin")]
-        private void TestBegin()
-        {
-            BossBase boss = FindAnyObjectByType<BossBase>();
-            Vector3 center = new Vector3(boss.transform.position.x, boss.Motor.FootY, boss.transform.position.z);
-
-            Begin(center, boss.gameObject, boss.Config.HitLayers, 5f, 3f, 5f, 0.5f);
-        }
-#endif
     }
 }

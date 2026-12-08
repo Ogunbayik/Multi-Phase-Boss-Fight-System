@@ -73,7 +73,7 @@ namespace CharacterKit.Boss
                 float t = count > 1 ? (float)i / (count - 1) - 0.5f : 0f;
                 Vector3 direction = Quaternion.AngleAxis(t * _data.SpreadAngle, Vector3.up) * forward;
 
-                boss.Launcher.Fire(direction, _data.Damage, _data.ProjectileSpeed, _data.Lifetime, _hitLayers);
+                boss.LeafLauncher.Fire(direction, _data.Damage, _data.ProjectileSpeed, _data.Lifetime, _hitLayers);
             }
         }
     }

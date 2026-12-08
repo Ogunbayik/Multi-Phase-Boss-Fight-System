@@ -24,6 +24,12 @@ namespace CharacterKit.Boss
         [SerializeField] private float _attackCooldown = 1.5f;
 
 
+        [Header("Field")]
+        [SerializeField] private float _fieldRadius = 10f;
+        [SerializeField] private float _fieldDamagePerTick = 10f;
+        [SerializeField] private float _fieldDamagePerInterval = 0.5f;
+
+
         [Header("Decision")]
         [SerializeField] private float _minAttackScore = 0.15f;
         [SerializeField] private float _repeatPenalty = 0.6f;
@@ -57,6 +63,9 @@ namespace CharacterKit.Boss
         public MeteorRainData MeteorRain => _meteorRain;
         public LayerMask HitLayers => _hitLayers;
         public float AttackCooldown => _attackCooldown;
+        public float FieldRadius => _fieldRadius;
+        public float FieldDamagePerTick => _fieldDamagePerTick;
+        public float FieldDamagePerInterval => _fieldDamagePerInterval;
         public float MinAttackScore => _minAttackScore;
         public float RepeatPenalty => _repeatPenalty;
         public BossPhaseData[] Phases => _phases;

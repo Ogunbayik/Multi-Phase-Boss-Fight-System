@@ -27,15 +27,22 @@ namespace CharacterKit.Boss
         [Tooltip("Açıksa boss yerde yatarak başlar ve Wake() çağrılana kadar uyanmaz (intro için). Kapalıysa algılama menzilinde uyanır.")]
         [SerializeField] private bool _startDormant = true;
 
+
+        [Header("Field References")]
+        [SerializeField] private ExpandingField _field;
+
+        public ExpandingField Field => _field;
+
         public BossBrain Brain { get; private set; }
         public BossConfig Config => _config;
         public Transform Target => _target;
         public BossMotor Motor { get; private set; }
         public Health Health { get; private set; }
         public StateMachine StateMachine { get; private set; }
-        public LeafLauncher Launcher { get; private set; }
-        public AcornLauncher Meteors { get; private set; }
+        public LeafLauncher LeafLauncher { get; private set; }
+        public AcornLauncher AcornLauncher { get; private set; }
         public BossShield Shield { get; private set; }
+
 
         public BossIdleState Idle { get; private set; }
         public BossChaseState Chase { get; private set; }
@@ -62,8 +69,8 @@ namespace CharacterKit.Boss
         {
             Motor = GetComponent<BossMotor>();
             Health = GetComponent<Health>();
-            Launcher = GetComponent<LeafLauncher>();
-            Meteors = GetComponent<AcornLauncher>();
+            LeafLauncher = GetComponent<LeafLauncher>();
+            AcornLauncher = GetComponent<AcornLauncher>();
             Shield = GetComponentInChildren<BossShield>();
 
             Motor.Initialize(_config);
@@ -86,10 +93,10 @@ namespace CharacterKit.Boss
             if (_config.ChargeAttack != null)
                 attacks.Add(new ChargeAttack(_config.ChargeAttack, _config.HitLayers));
 
-            if (_config.RangedAttack != null && Launcher != null)
+            if (_config.RangedAttack != null && LeafLauncher != null)
                 attacks.Add(new RangedAttack(_config.RangedAttack, _config.HitLayers));
 
-            if (_config.MeteorRain != null && Meteors != null)
+            if (_config.MeteorRain != null && AcornLauncher != null)
                 attacks.Add(new AcornRainAttack(_config.MeteorRain, _config.HitLayers));
 
             Brain = new BossBrain(attacks, _config.MinAttackScore, _config.RepeatPenalty);
