@@ -5,11 +5,11 @@
   <Project Path="CharacterKit.Visuals.csproj" />
   <Project Path="DOTween.Modules.csproj" />
   <Project Path="CharacterKit.Core.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="CharacterKit.Player.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="OBUtils.csproj" />
   <Project Path="EditMode.csproj" />
   <Project Path="CharacterKit.Feedback.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="CharacterKit.UI.csproj" />
 </Solution>

@@ -20,7 +20,7 @@ namespace CharacterKit.Boss
             _hitLayers = hitLayers;
         }
 
-        public string Name => "Acorn";
+        public string Name => "AcornRain";
         public BossAttackType Type => BossAttackType.AcornRain;
 
         public bool CanUse(BossBase boss) => Time.time >= _nextAllowedTime;

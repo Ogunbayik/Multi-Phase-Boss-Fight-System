@@ -18,11 +18,8 @@ namespace CharacterKit.Boss
         [SerializeField] private VisualEffect _rainEffect;
 
 
-        [Header("Animation Settings")]
+        [Header("Visual Settings")]
         [SerializeField] private float _delayDuration;
-
-
-        [Header("Cylinder Settings")]
         [SerializeField] private float _fieldScale;
         [SerializeField] private float _fieldYScale;
 
@@ -38,17 +35,14 @@ namespace CharacterKit.Boss
         private float _elapsed;
         private float _tickTimer;
         private float _startRadius;
-        private float _currentRadius;
 
         public bool IsActive { get; private set; }
 
         private void Awake() => _rainEffect = GetComponentInChildren<VisualEffect>();
         private void Start()
         {
-            _rainEffect.Stop();
-            _fieldVisual.gameObject.SetActive(false);
-            _currentRadius = _rainEffect.GetFloat(RadiusPropertyId);
-            _startRadius = _currentRadius;
+            _startRadius = _rainEffect.GetFloat(RadiusPropertyId);
+            HideVisuals();
         }
         public void Begin(Vector3 center, GameObject source, LayerMask hitLayers,
                           float maxRadius, float duration, float damagePerTick, float tickInterval)
@@ -67,6 +61,14 @@ namespace CharacterKit.Boss
             _fieldVisual.gameObject.SetActive(true);
             _rainEffect.Play();
             IsActive = true;
+        }
+        public async UniTask End()
+        {
+            await UniTask.Delay(System.TimeSpan.FromSeconds(_delayDuration));
+
+            IsActive = false;
+            _fieldVisual.gameObject.SetActive(false);
+            _rainEffect.Stop();
         }
         private void Update()
         {
@@ -92,19 +94,17 @@ namespace CharacterKit.Boss
             if (_elapsed >= _duration)
                 End().Forget();
         }
-        public async UniTask End()
-        {
-            await UniTask.Delay(System.TimeSpan.FromSeconds(_delayDuration));
-
-            IsActive = false;
-            _fieldVisual.gameObject.SetActive(false);
-            _rainEffect.Stop();
-        }
+        
         private void SetRadius(float radius)
         {
             float diameter = radius * _fieldScale;
             _fieldVisual.localScale = new Vector3(diameter, _fieldYScale, diameter);
             _rainEffect.SetFloat(RadiusPropertyId, radius);
+        }
+        private void HideVisuals()
+        {
+            _rainEffect.Stop();
+            _fieldVisual.gameObject.SetActive(false);
         }
     }
 }

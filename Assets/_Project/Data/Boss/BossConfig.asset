@@ -21,10 +21,14 @@ MonoBehaviour:
   _chargeAttack: {fileID: 11400000, guid: 17268b68d6d5eff4596201639f281eb6, type: 2}
   _rangedAttack: {fileID: 11400000, guid: 069ad0948760024429f97befe61dd1de, type: 2}
   _meteorRain: {fileID: 11400000, guid: d2f90337f0e4ee54c93e33775e420009, type: 2}
+  _fieldAttack: {fileID: 11400000, guid: 6c60dd60590213f43a6fc851c458585c, type: 2}
   _hitLayers:
     serializedVersion: 2
     m_Bits: 128
   _attackCooldown: 1.5
+  _fieldRadius: 10
+  _fieldDamagePerTick: 10
+  _fieldDamagePerInterval: 0.5
   _minAttackScore: 0.15
   _repeatPenalty: 0.6
   _phases:
@@ -34,7 +38,7 @@ MonoBehaviour:
   _attackGapMin: 1.2
   _attackGapMax: 2.5
   _strafeEnterDistance: 7
-  _strafeSpeedMultiplier: 0.4
+  _strafeSpeedMultiplier: 0.5
   _closeInSpeed: 0.8
   _strafeSwitchMin: 1.5
   _strafeSwitchMax: 3

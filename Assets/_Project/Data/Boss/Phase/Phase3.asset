@@ -18,11 +18,13 @@ MonoBehaviour:
   _moveSpeedMultiplier: 1.5
   _attackWeights:
   - _type: 0
-    _weight: 1
+    _weight: 0.5
   - _type: 1
     _weight: 1
   - _type: 2
     _weight: 1.2
   - _type: 3
     _weight: 1.5
+  - _type: 4
+    _weight: 0.5
   _sunLightColor: {r: 0.99215686, g: 0.49411765, b: 0.4862745, a: 1}

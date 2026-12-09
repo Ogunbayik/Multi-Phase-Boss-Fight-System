@@ -49,7 +49,6 @@ namespace CharacterKit.Visuals
         }
         private void HandleAnimationRequested(AnimationClip clip, float speed)
         {
-            _animator.SetFloat(BossAnimations.AttackSpeed, speed);
             Play(Animator.StringToHash(clip.name));
         }
         private void HandleStateChanged(IState previous, IState next)
@@ -60,8 +59,6 @@ namespace CharacterKit.Visuals
                 PlayState(BossAnimations.Death);
             else if (next == _boss.Chase || next == _boss.Strafe)
                 PlayState(BossAnimations.Locomotion);
-            else if (next == _boss.PhaseTransition)
-                PlayState(BossAnimations.PhaseTransition);
             else if (next == _boss.Idle || next == _boss.Standby)
                 PlayState(BossAnimations.Idle);
         }

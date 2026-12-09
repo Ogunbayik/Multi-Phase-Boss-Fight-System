@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace CharacterKit.Combat
 {
-    public class DamageInfo : MonoBehaviour
+    public class DamageInfo
     {
         public readonly float Amount;
         public readonly GameObject Source;

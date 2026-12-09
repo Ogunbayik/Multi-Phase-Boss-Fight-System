@@ -99,6 +99,9 @@ namespace CharacterKit.Boss
             if (_config.MeteorRain != null && AcornLauncher != null)
                 attacks.Add(new AcornRainAttack(_config.MeteorRain, _config.HitLayers));
 
+            if (_config.FieldAttack != null)
+                attacks.Add(new BossFieldAttack(_config.FieldAttack, _config.HitLayers));
+
             Brain = new BossBrain(attacks, _config.MinAttackScore, _config.RepeatPenalty);
 
             _targetHealth = _target != null ? _target.GetComponentInParent<Health>() : null;

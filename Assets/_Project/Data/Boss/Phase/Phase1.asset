@@ -25,4 +25,6 @@ MonoBehaviour:
     _weight: 0
   - _type: 3
     _weight: 0
+  - _type: 4
+    _weight: 0
   _sunLightColor: {r: 1, g: 1, b: 1, a: 1}
