@@ -305,7 +305,6 @@ GameObject:
   - component: {fileID: 4110851540956843449}
   - component: {fileID: 5704868717969228502}
   - component: {fileID: 5509604666372076594}
-  - component: {fileID: 3374653147296438230}
   m_Layer: 6
   m_Name: Leafy
   m_TagString: Untagged
@@ -454,18 +453,6 @@ MonoBehaviour:
   _prefab: {fileID: 2299119331177873206, guid: e4a73bbe7a279e74cbe8cb5099bf0b0d, type: 3}
   _defaultCapacity: 12
   _maxSize: 40
---- !u!114 &3374653147296438230
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 817435121934378058}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2818d1d74c18cfc4abad7d27d4e828c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: CharacterKit.Combat::CharacterKit.Combat.DamageLogger
 --- !u!1 &842052750303387444
 GameObject:
   m_ObjectHideFlags: 0

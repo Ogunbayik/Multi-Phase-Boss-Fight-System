@@ -12,4 +12,5 @@
   <Project Path="CharacterKit.Feedback.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="CharacterKit.UI.csproj" />
+  <Project Path="CharacterKit.Contracts.csproj" />
 </Solution>

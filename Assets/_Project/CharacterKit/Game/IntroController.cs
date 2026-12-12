@@ -2,6 +2,7 @@ using CharacterKit.Boss;
 using CharacterKit.Core;
 using CharacterKit.Player;
 using CharacterKit.UI;
+using CharacterKit.Contracts;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using UnityEngine;
@@ -14,16 +15,13 @@ namespace CharacterKit.Game
     {
         private PlayableDirector _director;
 
-        [Header("Environment References")]
+        [Header("References")]
         [SerializeField] private EnvironmentController _environmentController;
-
-
-        [Header("Camera References")]
         [SerializeField] private CameraController _cameraController;
-
-
-        [Header("Trigger References")]
         [SerializeField] private IntroTriggerZone _introZone;
+        [SerializeField] private GameplayStateController _gameplayStateController;
+
+
 
 
         [Header("UI References")]
@@ -60,6 +58,7 @@ namespace CharacterKit.Game
             CancellationToken token = destroyCancellationToken;
 
             //Boss starting dormantState..
+            _gameplayStateController.SetState(GameplayState.Intro);
             _player.EnterCutscene();
 
             await _fadeScreenView.FadeToBlack();
@@ -90,6 +89,7 @@ namespace CharacterKit.Game
 
             _player.ExitCutscene();
             _boss.ExitCutscene();
+            _gameplayStateController.SetState(GameplayState.Combat);
         }
     }
 }

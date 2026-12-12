@@ -14,7 +14,7 @@ namespace CharacterKit.Combat
 
 
         public bool IsInvulnerable { get; set; }
-
+        
 
         public event Action<float, float> OnHealthChanged;
         public event Action<DamageInfo> OnTakeDamage;
@@ -45,13 +45,6 @@ namespace CharacterKit.Combat
 
             CurrentHealth = Mathf.Min(_maxHealth, CurrentHealth + amount);
             OnHealthChanged?.Invoke(CurrentHealth, _maxHealth);
-        }
-
-        [ContextMenu("Test: Take 10 damage")]
-        private void DebugTakeDamage()
-        {
-            TakeDamage(new DamageInfo(10f, gameObject, transform.position, Vector3.zero));
-            Debug.Log($"HP: {CurrentHealth}/{Max}", this);
         }
     }
 }
